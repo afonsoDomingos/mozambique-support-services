@@ -12,6 +12,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #1f2937;
@@ -64,8 +68,30 @@
       font-weight: 600;
     }
 
+    .nav-links a {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 2px;
+      background-color: #dc2626;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
     .nav-links a:hover {
       color: #dc2626;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
     }
 
     /* Hero Carousel */
@@ -93,11 +119,13 @@
       background-size: cover;
       background-position: center;
       opacity: 0;
-      transition: opacity 1s ease-in-out;
+      transform: scale(1.06);
+      transition: opacity 1s ease-in-out, transform 6s ease-out;
     }
 
     .hero-slide.active {
       opacity: 1;
+      transform: scale(1);
     }
 
     .hero-overlay {
@@ -228,6 +256,49 @@
       margin: 0 auto;
     }
 
+    .memberships-box {
+      background-color: #ffffff;
+      padding: 28px 32px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      text-align: center;
+      max-width: 780px;
+      margin: 24px auto 0;
+    }
+
+    .memberships-box h3 {
+      font-size: 1.15rem;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .memberships-box p {
+      color: #4b5563;
+      font-size: 0.94rem;
+      margin-bottom: 22px;
+    }
+
+    .memberships-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .memberships-logos img {
+      max-height: 68px;
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .memberships-logos img:hover {
+      transform: scale(1.06);
+    }
+
     /* Services */
     .grid {
       display: grid;
@@ -241,6 +312,12 @@
       border-radius: 10px;
       border: 1px solid #e5e7eb;
       border-top: 3px solid #1d4ed8;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
     }
 
     .card:nth-child(even) {
@@ -288,6 +365,11 @@
     .contato-info a {
       color: #1d4ed8;
       font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .contato-info a:hover {
+      color: #dc2626;
     }
 
     .contato-form {
@@ -314,6 +396,14 @@
       border: 1px solid #d1d5db;
       border-radius: 6px;
       font: inherit;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contato-form input:focus,
+    .contato-form textarea:focus {
+      outline: none;
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
 
     .contato-form button {
@@ -325,10 +415,12 @@
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
     }
 
     .contato-form button:hover {
       background-color: #b91c1c;
+      transform: translateY(-1px);
     }
 
     .status-msg {
@@ -346,6 +438,38 @@
       text-align: center;
       padding: 24px 0;
       font-size: 0.9rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-slide,
+      .reveal,
+      .card,
+      .nav-links a::after,
+      .memberships-logos img,
+      .contato-form button {
+        transition: none;
+        transform: none;
+      }
+
+      .reveal {
+        opacity: 1;
+      }
     }
   </style>
 </head>
@@ -401,6 +525,15 @@
             providing air, sea, and land freight, customs clearance, warehousing, manpower supply, and material
             handling equipment with safety and efficiency.
           </p>
+        </div>
+
+        <div class="memberships-box">
+          <h3>Global Memberships &amp; Affiliations</h3>
+          <p>MSS is a proud member of FDX and a WTC Alliance Platinum Partner, connecting your cargo to a trusted international logistics network.</p>
+          <div class="memberships-logos">
+            <img src="fdx-member.png" alt="FDX Member" />
+            <img src="wtc-alliance.png" alt="WTC Alliance Platinum Partner" />
+          </div>
         </div>
       </div>
     </section>
@@ -559,6 +692,43 @@
       document.getElementById("statusMsg").style.display = "block";
       this.reset();
     });
+
+    (function () {
+      const revealTargets = document.querySelectorAll(
+        ".sobre-box, .memberships-box, .card, .contato-info, .contato-form"
+      );
+
+      revealTargets.forEach(function (el) {
+        el.classList.add("reveal");
+      });
+
+      document.querySelectorAll(".grid .card").forEach(function (card, index) {
+        card.style.transitionDelay = (index % 4) * 70 + "ms";
+      });
+
+      if (!("IntersectionObserver" in window)) {
+        revealTargets.forEach(function (el) {
+          el.classList.add("visible");
+        });
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      revealTargets.forEach(function (el) {
+        observer.observe(el);
+      });
+    })();
   </script>
 
 </body>
