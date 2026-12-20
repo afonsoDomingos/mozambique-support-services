@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSS — Mozambique Support Services</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1f2937;
+      background-color: #f9fafb;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Cabeçalho */
+    header {
+      background-color: #ffffff;
+      border-bottom: 3px solid #dc2626;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-main {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1d4ed8;
+      letter-spacing: 1px;
+    }
+
+    .logo-main span {
+      color: #dc2626;
+    }
+
+    .logo-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #4b5563;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: #dc2626;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 65%, #dc2626 100%);
+      color: #ffffff;
+      padding: 84px 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto 28px;
+      opacity: 0.95;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #1e3a8a;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 6px;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: #f3f4f6;
+      transform: translateY(-1px);
+    }
+
+    /* Seções */
+    section {
+      padding: 64px 0;
+    }
+
+    section h2 {
+      font-size: 1.85rem;
+      margin-bottom: 12px;
+      text-align: center;
+      color: #111827;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #6b7280;
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+
+    /* Sobre */
+    .sobre-box {
+      background-color: #ffffff;
+      padding: 32px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      border-left: 4px solid #1d4ed8;
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Serviços */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      border-top: 3px solid #1d4ed8;
+    }
+
+    .card:nth-child(even) {
+      border-top-color: #dc2626;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .card .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #4b5563;
+      font-size: 0.92rem;
+    }
+
+    /* Contato */
+    .contato-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contato-info {
+      background-color: #ffffff;
+      padding: 28px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .contato-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      color: #1e3a8a;
+    }
+
+    .contato-info p {
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      color: #374151;
+    }
+
+    .contato-info a {
+      color: #1d4ed8;
+      font-weight: 500;
+    }
+
+    .contato-form {
+      background-color: #ffffff;
+      padding: 28px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contato-form label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .contato-form input,
+    .contato-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font: inherit;
+    }
+
+    .contato-form button {
+      background-color: #dc2626;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .contato-form button:hover {
+      background-color: #b91c1c;
+    }
+
+    .status-msg {
+      display: none;
+      text-align: center;
+      color: #047857;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: #111827;
+      color: #9ca3af;
+      text-align: center;
+      padding: 24px 0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="logo">
+        <span class="logo-main">MS<span>S</span></span>
+        <span class="logo-sub">Mozambique Support Services</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container">
+        <h1>Mozambique Support Services</h1>
+        <p>Soluções completas em logística, transporte de cargas, armazenagem e suporte operacional em Moçambique.</p>
+        <a href="#servicos" class="btn">Ver Nossos Serviços</a>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container">
+        <h2>Sobre a MSS</h2>
+        <div class="sobre-box">
+          <p>
+            A <strong>MSS — Mozambique Support Services</strong> atua no setor de logística e apoio operacional,
+            oferecendo transporte aéreo, marítimo e terrestre, desembaraço aduaneiro, armazenagem e fornecimento
+            de mão de obra e equipamentos com segurança e eficiência.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <h2>Nossos Serviços</h2>
+        <p class="section-subtitle">Soluções integradas para atender às necessidades da sua operação.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Frete Aéreo</h3>
+            <span class="tag">Air Freight</span>
+            <p>Transporte aéreo ágil e seguro para cargas urgentes e de alto valor.</p>
+          </div>
+          <div class="card">
+            <h3>Frete Marítimo</h3>
+            <span class="tag">Sea Freight</span>
+            <p>Envio marítimo nacional e internacional com gestão completa de embarques.</p>
+          </div>
+          <div class="card">
+            <h3>Desembaraço Aduaneiro</h3>
+            <span class="tag">Customs Clearance</span>
+            <p>Agilidade nos trâmites alfandegários para importação e exportação sem atrasos.</p>
+          </div>
+          <div class="card">
+            <h3>Transporte Terrestre</h3>
+            <span class="tag">Land Transport &amp; Freight</span>
+            <p>Movimentação rodoviária confiável para cargas gerais e de grande porte.</p>
+          </div>
+          <div class="card">
+            <h3>Armazenagem</h3>
+            <span class="tag">Warehousing Facility</span>
+            <p>Espaços seguros e organizados para guarda, controle e gestão de mercadorias.</p>
+          </div>
+          <div class="card">
+            <h3>Fornecimento de Mão de Obra</h3>
+            <span class="tag">Manpower Supply</span>
+            <p>Equipes qualificadas para apoiar operações industriais e logísticas.</p>
+          </div>
+          <div class="card">
+            <h3>Serviços SOC</h3>
+            <span class="tag">SOC Services</span>
+            <p>Gestão e operação de contentores próprios do embarcador (Shipper Owned Container).</p>
+          </div>
+          <div class="card">
+            <h3>Logística e Distribuição</h3>
+            <span class="tag">Logistics &amp; Distribution</span>
+            <p>Planejamento e entrega eficiente em toda a cadeia de suprimentos.</p>
+          </div>
+          <div class="card">
+            <h3>Carga de Projeto</h3>
+            <span class="tag">Project Cargo</span>
+            <p>Transporte especializado para cargas pesadas, indivisíveis ou fora de padrão.</p>
+          </div>
+          <div class="card">
+            <h3>Recondicionamento de Contentores</h3>
+            <span class="tag">Container Refurbishing</span>
+            <p>Reparo, manutenção e adaptação de contentores para máxima durabilidade.</p>
+          </div>
+          <div class="card">
+            <h3>Fretamento Break-Bulk</h3>
+            <span class="tag">Break-Bulk Chartering</span>
+            <p>Fretamento dedicado para cargas soltas e não contentorizadas.</p>
+          </div>
+          <div class="card">
+            <h3>Equipamentos de Movimentação</h3>
+            <span class="tag">Material Handling Equipment Supply</span>
+            <p>Fornecimento de equipamentos adequados para carga, descarga e movimentação.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <h2>Contato</h2>
+        <p class="section-subtitle">Fale com a nossa equipe para solicitar um orçamento ou tirar dúvidas.</p>
+        <div class="contato-wrapper">
+          <div class="contato-info">
+            <h3>Informações Diretas</h3>
+            <p><strong>Empresa:</strong> MSS — Mozambique Support Services</p>
+            <p><strong>E-mail:</strong> <a href="mailto:info@msservices.co.mz">info@msservices.co.mz</a></p>
+            <p><strong>Site:</strong> <a href="https://www.msservices.co.mz" target="_blank" rel="noopener">www.msservices.co.mz</a></p>
+          </div>
+
+          <form class="contato-form" id="formContato">
+            <div>
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+            </div>
+            <div>
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+            </div>
+            <div>
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" rows="4" placeholder="Descreva o serviço que você precisa..." required></textarea>
+            </div>
+            <button type="submit">Enviar Mensagem</button>
+            <p class="status-msg" id="statusMsg">Mensagem enviada com sucesso! Entraremos em contato em breve.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 MSS — Mozambique Support Services. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("formContato").addEventListener("submit", function (event) {
+      event.preventDefault();
+      document.getElementById("statusMsg").style.display = "block";
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
