@@ -319,15 +319,70 @@
       background-color: #1e293b;
     }
 
-    .hero-image-frame img {
+    .hero-slide-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 6s ease-out;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 1s ease-in-out, transform 5.5s ease-out;
     }
 
-    .hero-image-frame:hover img {
-      transform: scale(1.04);
+    .hero-slide-img.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-carousel-controls {
+      position: absolute;
+      right: 24px;
+      bottom: 125px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-carousel-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      opacity: 0.85;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .hero-carousel-btn:hover {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+
+    .hero-carousel-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .hero-carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-carousel-dot.active {
+      background: var(--coral);
+      transform: scale(1.25);
     }
 
     /* Floating Appointment Card */
@@ -1184,6 +1239,12 @@
         border-top-left-radius: 32px;
       }
 
+      .hero-carousel-controls {
+        right: 12px;
+        bottom: 42px;
+        padding: 4px 10px;
+      }
+
       .appointment-card-wrap {
         margin-top: -32px;
       }
@@ -1401,8 +1462,21 @@
         </div>
 
         <div class="hero-right">
-          <div class="hero-image-frame">
-            <img src="banner-containers.jpg" alt="Port operations and container terminal" />
+          <div class="hero-image-frame" id="heroCarousel">
+            <img class="hero-slide-img active" src="banner-containers.jpg" alt="MSS Shipping Containers" />
+            <img class="hero-slide-img" src="banner-plane.jpg" alt="MSS Air Cargo Airplane" />
+            <img class="hero-slide-img" src="service-trucks.jpg" alt="MSS Logistics Trucks Fleet" />
+            <img class="hero-slide-img" src="banner-ship.jpg" alt="MSS Cargo Ship" />
+            <div class="hero-carousel-controls" aria-label="Banner controls">
+              <button class="hero-carousel-btn" type="button" id="heroPrev" aria-label="Previous banner">&#10094;</button>
+              <div class="hero-carousel-dots" id="heroDots">
+                <button class="hero-carousel-dot active" type="button" aria-label="MSS Containers"></button>
+                <button class="hero-carousel-dot" type="button" aria-label="MSS Air Cargo"></button>
+                <button class="hero-carousel-dot" type="button" aria-label="Logistics Trucks"></button>
+                <button class="hero-carousel-dot" type="button" aria-label="MSS Cargo Ship"></button>
+              </div>
+              <button class="hero-carousel-btn" type="button" id="heroNext" aria-label="Next banner">&#10095;</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1676,7 +1750,7 @@
         <div class="social-links" aria-label="Social media">
           <a href="https://www.msservices.co.mz" target="_blank" rel="noopener" aria-label="Facebook">f</a>
           <a href="https://www.msservices.co.mz" target="_blank" rel="noopener" aria-label="Twitter">t</a>
-          <a href="https://www.msservices.co.mz" target="_blank" rel="noopener" aria-label="Instagram">in</a>
+          <a href="https://www.linkedin.com/company/mozambique-support-services" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
         </div>
       </div>
 
@@ -1801,6 +1875,56 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
       onScroll();
+    })();
+
+    // Hero banner carousel
+    (function () {
+      const container = document.getElementById("heroCarousel");
+      const slides = container.querySelectorAll(".hero-slide-img");
+      const dots = container.querySelectorAll(".hero-carousel-dot");
+      const prevBtn = document.getElementById("heroPrev");
+      const nextBtn = document.getElementById("heroNext");
+      let current = 0;
+      let timer;
+
+      function goTo(index) {
+        slides[current].classList.remove("active");
+        dots[current].classList.remove("active");
+        current = (index + slides.length) % slides.length;
+        slides[current].classList.add("active");
+        dots[current].classList.add("active");
+      }
+
+      function startAuto() {
+        clearInterval(timer);
+        timer = setInterval(function () {
+          goTo(current + 1);
+        }, 4500);
+      }
+
+      prevBtn.addEventListener("click", function () {
+        goTo(current - 1);
+        startAuto();
+      });
+
+      nextBtn.addEventListener("click", function () {
+        goTo(current + 1);
+        startAuto();
+      });
+
+      dots.forEach(function (dot, idx) {
+        dot.addEventListener("click", function () {
+          goTo(idx);
+          startAuto();
+        });
+      });
+
+      container.addEventListener("mouseenter", function () {
+        clearInterval(timer);
+      });
+
+      container.addEventListener("mouseleave", startAuto);
+      startAuto();
     })();
   </script>
 
