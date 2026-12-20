@@ -3,9 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MSS - Mozambique Support Services</title>
+  <meta name="description" content="MSS - Mozambique Support Services. Shipping Agents, Freight Forwarding, Air & Sea Cargo, Customs Clearance, and Logistics Solutions in Mozambique." />
+  <title>MSS - Mozambique Support Services | Shipping Agents &amp; Freight Forwarding</title>
   <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --coral: #eb4d55;
+      --coral-dark: #d63b43;
+      --burgundy: #9b323d;
+      --navy: #1e3a8a;
+      --text-dark: #111827;
+      --text-body: #4b5563;
+      --text-muted: #6b7280;
+      --surface-grey: #f1f2f4;
+      --surface-mint: #e8f7f5;
+      --border-light: #e5e7eb;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -17,10 +34,11 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #1f2937;
-      background-color: #f9fafb;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-dark);
+      background-color: #ffffff;
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
     a {
@@ -28,49 +46,67 @@
       text-decoration: none;
     }
 
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
     .container {
-      max-width: 1040px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
     /* Header */
     header {
+      position: relative;
       background-color: #ffffff;
-      border-bottom: 3px solid #dc2626;
-      position: sticky;
+      z-index: 30;
+    }
+
+    .header-mint-accent {
+      position: absolute;
       top: 0;
-      z-index: 10;
+      right: 0;
+      width: 52%;
+      height: 54px;
+      background-color: var(--surface-mint);
+      border-bottom-left-radius: 40px;
+      z-index: 0;
+      pointer-events: none;
     }
 
     .nav {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 68px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
+      height: 82px;
     }
 
     .logo img {
-      height: 44px;
+      height: 48px;
       width: auto;
-      display: block;
     }
 
     .nav-links {
       display: flex;
-      gap: 24px;
-      font-size: 0.95rem;
+      align-items: center;
+      gap: 32px;
+      font-size: 0.92rem;
       font-weight: 600;
+      color: var(--text-dark);
     }
 
     .nav-links a {
       position: relative;
       transition: color 0.2s ease;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--coral);
     }
 
     .nav-links a::after {
@@ -80,218 +116,515 @@
       bottom: -4px;
       width: 100%;
       height: 2px;
-      background-color: #dc2626;
+      background-color: var(--coral);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.25s ease;
     }
 
-    .nav-links a:hover {
-      color: #dc2626;
-    }
-
-    .nav-links a:hover::after {
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
       transform: scaleX(1);
     }
 
-    /* Hero Carousel */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 65%, #dc2626 100%);
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+
+    /* Buttons */
+    .btn-coral {
+      display: inline-block;
+      background-color: var(--coral);
       color: #ffffff;
-      padding: 110px 0;
-      text-align: center;
-      min-height: 440px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 6px 6px 0 6px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-coral:hover {
+      background-color: var(--coral-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(235, 77, 85, 0.28);
+    }
+
+    /* Hero Section */
+    .hero-wrapper {
+      position: relative;
+      padding-bottom: 90px;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 44% 56%;
+      min-height: 540px;
+    }
+
+    .hero-left {
+      position: relative;
+      background-color: var(--surface-grey);
+      border-bottom-right-radius: 70px;
+      padding: 72px 48px 120px max(24px, calc((100vw - 1140px) / 2 + 24px));
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      z-index: 2;
+      overflow: hidden;
     }
 
-    .hero-slides {
+    /* Geometric circles on hero-left */
+    .hero-circle-coral {
       position: absolute;
-      inset: 0;
-      z-index: 0;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff8b91, var(--coral));
+      left: 60px;
+      top: 44%;
+      opacity: 0.85;
+      pointer-events: none;
     }
 
-    .hero-slide {
+    .hero-circle-dark {
       position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      transform: scale(1.06);
-      transition: opacity 1s ease-in-out, transform 6s ease-out;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background-color: #4b5563;
+      left: -80px;
+      bottom: 40px;
+      opacity: 0.9;
+      pointer-events: none;
     }
 
-    .hero-slide.active {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.72) 0%, rgba(30, 58, 138, 0.62) 60%, rgba(185, 28, 28, 0.55) 100%);
-      z-index: 1;
-    }
-
-    .hero .container {
+    .hero-content {
       position: relative;
       z-index: 2;
     }
 
-    .hero h1 {
-      font-size: 2.5rem;
-      margin-bottom: 14px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    .hero-content h1 {
+      font-size: clamp(1.9rem, 3.1vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #111827;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
     }
 
-    .hero p {
-      font-size: 1.12rem;
-      max-width: 650px;
-      margin: 0 auto 28px;
-      opacity: 0.96;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
-    }
-
-    .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 3;
-      background: rgba(15, 23, 42, 0.45);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.2s ease;
-    }
-
-    .carousel-btn:hover {
-      background: rgba(15, 23, 42, 0.75);
-    }
-
-    .carousel-btn.prev {
-      left: 16px;
-    }
-
-    .carousel-btn.next {
-      right: 16px;
-    }
-
-    .carousel-dots {
-      position: absolute;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
-      display: flex;
-      gap: 10px;
-    }
-
-    .carousel-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.45);
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .carousel-dot.active {
-      background: #ffffff;
-      transform: scale(1.2);
-    }
-
-    .btn {
+    .hero-heading-ring {
       display: inline-block;
-      background-color: #ffffff;
-      color: #1e3a8a;
-      font-weight: 700;
-      padding: 12px 28px;
-      border-radius: 6px;
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      position: relative;
     }
 
-    .btn:hover {
-      background-color: #f3f4f6;
-      transform: translateY(-1px);
-    }
-
-    /* Sections */
-    section {
-      padding: 64px 0;
-    }
-
-    section h2 {
-      font-size: 1.85rem;
-      margin-bottom: 12px;
-      text-align: center;
-      color: #111827;
-    }
-
-    .section-subtitle {
-      text-align: center;
-      color: #6b7280;
-      max-width: 620px;
-      margin: 0 auto 40px;
-    }
-
-    /* About */
-    .sobre-box {
-      background-color: #ffffff;
-      padding: 32px;
-      border-radius: 10px;
-      border: 1px solid #e5e7eb;
-      border-left: 4px solid #1d4ed8;
-      text-align: center;
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .memberships-box {
-      background-color: #ffffff;
-      padding: 28px 32px;
-      border-radius: 10px;
-      border: 1px solid #e5e7eb;
-      text-align: center;
-      max-width: 780px;
-      margin: 24px auto 0;
-    }
-
-    .memberships-box h3 {
-      font-size: 1.15rem;
-      color: #111827;
-      margin-bottom: 6px;
-    }
-
-    .memberships-box p {
-      color: #4b5563;
+    .hero-content p {
       font-size: 0.94rem;
-      margin-bottom: 22px;
+      color: var(--text-body);
+      line-height: 1.7;
+      max-width: 400px;
+      margin-bottom: 28px;
+    }
+
+    .hero-right {
+      position: relative;
+      margin-left: -40px;
+      z-index: 1;
+    }
+
+    .hero-image-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 540px;
+      border-top-left-radius: 90px;
+      overflow: hidden;
+      position: relative;
+      background-color: #1e293b;
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 6s ease-out;
+    }
+
+    .hero-image-frame:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Floating Appointment Card */
+    .appointment-card-wrap {
+      position: relative;
+      z-index: 5;
+      margin-top: -105px;
+    }
+
+    .appointment-card {
+      position: relative;
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 36px 44px 40px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      border-bottom: 3px solid var(--coral);
+      max-width: 820px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .appointment-decor-dots {
+      position: absolute;
+      top: 10px;
+      right: 170px;
+      width: 110px;
+      height: 70px;
+      background-image: radial-gradient(#d1d5db 1.5px, transparent 1.5px);
+      background-size: 12px 12px;
+      pointer-events: none;
+    }
+
+    .appointment-decor-circle {
+      position: absolute;
+      top: -36px;
+      right: 76px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background-color: var(--coral);
+      pointer-events: none;
+    }
+
+    .appointment-decor-arcs {
+      position: absolute;
+      top: -28px;
+      right: -28px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 1px solid #d1d5db;
+      box-shadow: 0 0 0 10px #ffffff, 0 0 0 11px #e5e7eb, 0 0 0 20px #ffffff, 0 0 0 21px #e5e7eb;
+      pointer-events: none;
+    }
+
+    .appointment-card h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .appointment-card > p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 400px;
+    }
+
+    .appointment-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 20px;
+      align-items: end;
+    }
+
+    .appointment-form input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #d1d5db;
+      padding: 10px 4px;
+      font: inherit;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      background: transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .appointment-form input::placeholder {
+      color: #9ca3af;
+    }
+
+    .appointment-form input:focus {
+      outline: none;
+      border-bottom-color: var(--coral);
+    }
+
+    .appointment-status {
+      display: none;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #047857;
+    }
+
+    /* Services Section */
+    .services-section {
+      position: relative;
+      padding: 80px 0 90px;
+    }
+
+    .services-decor-arcs {
+      position: absolute;
+      right: -90px;
+      top: 180px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 0 0 18px #ffffff, 0 0 0 19px #e5e7eb, 0 0 0 36px #ffffff, 0 0 0 37px #e5e7eb;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 1px;
+      background-color: #d1d5db;
+    }
+
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .services-header h2 {
+      font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-dark);
+    }
+
+    .services-header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .services-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+      border: 1px solid #f3f4f6;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
+    }
+
+    .service-img-wrap {
+      position: relative;
+      height: 175px;
+      overflow: hidden;
+      border-top-left-radius: 36px;
+      background-color: #e5e7eb;
+    }
+
+    .service-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .service-card:hover .service-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .service-card-body {
+      position: relative;
+      padding: 20px 18px 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-card-body::before {
+      content: "";
+      position: absolute;
+      top: -18px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--surface-mint);
+      z-index: 0;
+    }
+
+    .service-card-body h3 {
+      position: relative;
+      z-index: 1;
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text-dark);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .service-arrow {
+      font-size: 1rem;
+      color: var(--coral);
+      font-weight: 700;
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .service-card:hover .service-arrow {
+      transform: translateX(5px);
+    }
+
+    /* Core Values Section */
+    .values-section {
+      padding: 20px 0 80px;
+    }
+
+    .values-box {
+      background-color: var(--surface-grey);
+      border-radius: 70px 0 70px 0;
+      padding: 64px 56px;
+      display: grid;
+      grid-template-columns: 38% 62%;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .values-logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .values-logo-wrap img {
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+    }
+
+    .values-content h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      color: var(--text-dark);
+    }
+
+    .values-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 24px;
+      margin-bottom: 24px;
+    }
+
+    .value-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 6px 0;
+      text-align: left;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .value-tab:hover {
+      color: var(--text-dark);
+    }
+
+    .value-tab.active {
+      color: var(--coral);
+      border-bottom-color: var(--coral);
+    }
+
+    .value-description {
+      font-size: 0.9rem;
+      color: var(--text-body);
+      line-height: 1.7;
+      min-height: 52px;
+      transition: opacity 0.25s ease;
+    }
+
+    /* Memberships Strip (FDX & WTC) */
+    .memberships-section {
+      padding: 0 0 70px;
+    }
+
+    .memberships-bar {
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 28px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .memberships-text h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .memberships-text p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
     }
 
     .memberships-logos {
       display: flex;
-      justify-content: center;
       align-items: center;
+      gap: 36px;
       flex-wrap: wrap;
-      gap: 40px;
     }
 
     .memberships-logos img {
-      max-height: 68px;
+      max-height: 62px;
       width: auto;
-      max-width: 220px;
       object-fit: contain;
-      display: block;
       transition: transform 0.25s ease;
     }
 
@@ -299,151 +632,299 @@
       transform: scale(1.06);
     }
 
-    /* Services */
-    .grid {
+    /* Coral Testimonial Banner */
+    .testimonial-band-wrap {
+      padding: 10px 0 80px;
+      padding-left: max(24px, calc((100vw - 1140px) / 2 + 24px));
+    }
+
+    .testimonial-band {
+      background-color: #ee4c56;
+      color: #ffffff;
+      border-top-left-radius: 90px;
+      padding: 64px max(24px, calc((100vw - 1140px) / 2 + 24px)) 64px 72px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
     }
 
-    .card {
-      background-color: #ffffff;
-      padding: 24px;
-      border-radius: 10px;
-      border: 1px solid #e5e7eb;
-      border-top: 3px solid #1d4ed8;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    .stars {
+      color: #fbbf24;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    .testimonial-quote-wrap {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
     }
 
-    .card:nth-child(even) {
-      border-top-color: #dc2626;
-    }
-
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 8px;
-      color: #111827;
-    }
-
-    .card p {
-      color: #4b5563;
-      font-size: 0.92rem;
-    }
-
-    /* Contact */
-    .contato-wrapper {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 28px;
-      align-items: start;
-    }
-
-    .contato-info {
-      background-color: #ffffff;
-      padding: 28px;
-      border-radius: 10px;
-      border: 1px solid #e5e7eb;
-    }
-
-    .contato-info h3 {
-      font-size: 1.2rem;
+    .testimonial-text h2 {
+      font-size: clamp(1.5rem, 2.3vw, 2rem);
+      font-weight: 800;
+      line-height: 1.25;
       margin-bottom: 16px;
-      color: #1e3a8a;
     }
 
-    .contato-info p {
-      margin-bottom: 12px;
-      font-size: 0.95rem;
-      color: #374151;
+    .testimonial-text p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      opacity: 0.94;
+      margin-bottom: 18px;
+      max-width: 420px;
     }
 
-    .contato-info a {
-      color: #1d4ed8;
-      font-weight: 500;
-      transition: color 0.2s ease;
+    .testimonial-author {
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0.95;
     }
 
-    .contato-info a:hover {
-      color: #dc2626;
-    }
-
-    .contato-form {
-      background-color: #ffffff;
-      padding: 28px;
+    .testimonial-image {
       border-radius: 10px;
-      border: 1px solid #e5e7eb;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      height: 290px;
+    }
+
+    .testimonial-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Why MSS Section */
+    .why-section {
+      padding: 20px 0 90px;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .why-content h2 {
+      font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      color: var(--text-dark);
+    }
+
+    .why-list {
+      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
+      margin-bottom: 30px;
     }
 
-    .contato-form label {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-      display: block;
+    .why-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      line-height: 1.65;
     }
 
-    .contato-form input,
-    .contato-form textarea {
+    .why-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--coral);
+    }
+
+    .why-image-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .why-image-arcs {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 0 0 18px #ffffff, 0 0 0 19px #e5e7eb, 0 0 0 36px #ffffff, 0 0 0 37px #e5e7eb;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .why-image-card {
+      position: relative;
+      z-index: 1;
+      max-height: 380px;
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      font: inherit;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      justify-content: center;
     }
 
-    .contato-form input:focus,
-    .contato-form textarea:focus {
-      outline: none;
-      border-color: #1d4ed8;
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
-    }
-
-    .contato-form button {
-      background-color: #dc2626;
-      color: #ffffff;
-      border: none;
-      padding: 12px;
-      border-radius: 6px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .contato-form button:hover {
-      background-color: #b91c1c;
-      transform: translateY(-1px);
-    }
-
-    .status-msg {
-      display: none;
-      text-align: center;
-      color: #047857;
-      font-weight: 500;
-      font-size: 0.95rem;
+    .why-image-card img {
+      max-height: 380px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
     }
 
     /* Footer */
     footer {
-      background-color: #111827;
-      color: #9ca3af;
-      text-align: center;
-      padding: 24px 0;
-      font-size: 0.9rem;
+      background-color: var(--burgundy);
+      color: #ffffff;
+      padding: 68px 0 36px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .footer-cta h2 {
+      font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .footer-testimonial p {
+      font-size: 0.86rem;
+      line-height: 1.7;
+      opacity: 0.92;
+      margin-bottom: 14px;
+      max-width: 440px;
+    }
+
+    .footer-ceo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .footer-ceo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .footer-middle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 32px 0;
+    }
+
+    .footer-logo {
+      background-color: rgba(255, 255, 255, 0.94);
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    .footer-logo img {
+      height: 38px;
+      width: auto;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 28px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .footer-nav a {
+      opacity: 0.9;
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-nav a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 0.83rem;
+      opacity: 0.9;
+      padding-bottom: 24px;
+    }
+
+    .footer-contact-cols {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .footer-contact-cols p {
+      line-height: 1.75;
+    }
+
+    .footer-contact-cols a:hover {
+      text-decoration: underline;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-links a {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background-color: var(--coral);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .social-links a:hover {
+      background-color: var(--coral-dark);
+      transform: translateY(-2px);
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      opacity: 0.75;
     }
 
     /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(22px);
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
@@ -452,17 +933,118 @@
       transform: translateY(0);
     }
 
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-left {
+        padding: 56px 24px 64px;
+        border-bottom-right-radius: 40px;
+      }
+
+      .hero-right {
+        margin-left: 0;
+      }
+
+      .hero-image-frame {
+        min-height: 340px;
+        border-top-left-radius: 40px;
+      }
+
+      .appointment-card-wrap {
+        margin-top: -50px;
+      }
+
+      .appointment-form {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .values-box,
+      .testimonial-band,
+      .why-grid,
+      .footer-top,
+      .services-header {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-band-wrap {
+        padding-left: 24px;
+      }
+
+      .testimonial-band {
+        padding: 48px 28px;
+        border-top-left-radius: 48px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-mint-accent {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        flex-direction: column;
+        padding: 20px 24px;
+        gap: 16px;
+        border-bottom: 2px solid var(--coral);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .services-grid,
+      .appointment-form,
+      .values-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .appointment-card {
+        padding: 28px 20px;
+      }
+
+      .values-box {
+        padding: 40px 24px;
+        border-radius: 40px 0 40px 0;
+      }
+
+      .memberships-bar {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .memberships-logos {
+        justify-content: center;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
       }
 
-      .hero-slide,
       .reveal,
-      .card,
-      .nav-links a::after,
-      .memberships-logos img,
-      .contato-form button {
+      .service-card,
+      .service-img-wrap img,
+      .btn-coral,
+      .hero-image-frame img {
         transition: none;
         transform: none;
       }
@@ -476,60 +1058,202 @@
 <body>
 
   <header>
+    <div class="header-mint-accent" aria-hidden="true"></div>
     <div class="container nav">
       <a href="#home" class="logo">
         <img src="logo.png" alt="MSS - Mozambique Support Services" />
       </a>
-      <nav class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" id="menuToggle">&#9776;</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About Us</a>
         <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact">Contact Us</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section id="home" class="hero">
-      <div class="hero-slides" aria-hidden="true">
-        <div class="hero-slide active" style="background-image: url('banner-ship.jpg');" title="MSS Cargo Ship"></div>
-        <div class="hero-slide" style="background-image: url('banner-containers.jpg');" title="MSS Shipping Containers"></div>
-        <div class="hero-slide" style="background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/Ponte_Maputo-Katembe.jpg?width=1600');" title="Maputo-Katembe Bridge"></div>
-        <div class="hero-slide" style="background-image: url('banner-plane.jpg');" title="MSS Cargo Freighter Airplane"></div>
+    <!-- Hero + Appointment -->
+    <section id="home" class="hero-wrapper">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-circle-coral" aria-hidden="true"></div>
+          <div class="hero-circle-dark" aria-hidden="true"></div>
+          <div class="hero-content">
+            <h1>Our Focus Is<br />Shipping Agents and Freight Forwarding</h1>
+            <p>
+              With years of experience in the maritime and logistics industry, MSS has developed deep expertise in
+              providing tailored solutions for our clients' needs. Our team is well-versed in navigating complex
+              logistics challenges and ensuring smooth operations.
+            </p>
+            <a href="#services" class="btn-coral">Read More</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-image-frame">
+            <img src="banner-containers.jpg" alt="Port operations and container terminal" />
+          </div>
+        </div>
       </div>
-      <div class="hero-overlay" aria-hidden="true"></div>
 
-      <button class="carousel-btn prev" type="button" aria-label="Previous slide">&#10094;</button>
-      <button class="carousel-btn next" type="button" aria-label="Next slide">&#10095;</button>
-
-      <div class="container">
-        <h1>Mozambique Support Services</h1>
-        <p>Complete logistics, freight transport, warehousing, and operational support solutions in Mozambique.</p>
-        <a href="#services" class="btn">Explore Our Services</a>
-      </div>
-
-      <div class="carousel-dots" aria-label="Carousel navigation">
-        <button class="carousel-dot active" type="button" aria-label="MSS Cargo Ship"></button>
-        <button class="carousel-dot" type="button" aria-label="Shipping Containers"></button>
-        <button class="carousel-dot" type="button" aria-label="Maputo-Katembe Bridge"></button>
-        <button class="carousel-dot" type="button" aria-label="Air Cargo"></button>
+      <div class="container appointment-card-wrap" id="book-appointment">
+        <div class="appointment-card reveal">
+          <div class="appointment-decor-dots" aria-hidden="true"></div>
+          <div class="appointment-decor-circle" aria-hidden="true"></div>
+          <div class="appointment-decor-arcs" aria-hidden="true"></div>
+          <h2>Book an Appointment</h2>
+          <p>Please complete the details below and then click on submit and we'll be in contact.</p>
+          <form class="appointment-form" id="formAppointment">
+            <input type="text" id="appName" placeholder="Your Name (required)" required />
+            <input type="email" id="appEmail" placeholder="Your Email (required)" required />
+            <input type="tel" id="appPhone" placeholder="Your Phone Number" />
+            <button type="submit" class="btn-coral">Send Request</button>
+          </form>
+          <p class="appointment-status" id="appointmentStatus">Request prepared! Your email client will open to send directly to info@msservices.co.mz.</p>
+        </div>
       </div>
     </section>
 
-    <section id="about">
+    <!-- Services -->
+    <section id="services" class="services-section">
+      <div class="services-decor-arcs" aria-hidden="true"></div>
       <div class="container">
-        <h2>About MSS</h2>
-        <div class="sobre-box">
+        <div class="eyebrow">Services</div>
+        <div class="services-header">
+          <h2>Shipping Agents and<br />Freight Forwarding</h2>
           <p>
-            <strong>MSS - Mozambique Support Services</strong> operates in the logistics and operational support sector,
-            providing air, sea, and land freight, customs clearance, warehousing, manpower supply, and material
-            handling equipment with safety and efficiency.
+            At MSS, we are committed to providing innovative and efficient solutions that drive international trade
+            and contribute to the growth of Mozambique's economy. Our goal is to be a trusted partner for our clients,
+            offering personalized services tailored to their unique needs.
           </p>
         </div>
 
-        <div class="memberships-box">
-          <h3>Global Memberships &amp; Affiliations</h3>
-          <p>MSS is a proud member of FDX and a WTC Alliance Platinum Partner, connecting your cargo to a trusted international logistics network.</p>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-img-wrap">
+              <img src="service-trucks.jpg" alt="Ship and Cargo Agency 3PL Logistics Freight Forwarding" />
+            </div>
+            <div class="service-card-body">
+              <h3>Ship and Cargo Agency 3PL Logistics Freight Forwarding</h3>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-img-wrap">
+              <img src="banner-plane.jpg" alt="Air Cargo Agency" />
+            </div>
+            <div class="service-card-body">
+              <h3>Air Cargo Agency</h3>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-img-wrap">
+              <img src="banner-ship.jpg" alt="Freight and Chartering of Goods" />
+            </div>
+            <div class="service-card-body">
+              <h3>Freight and Chartering of Goods</h3>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-img-wrap">
+              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" onerror="this.src='banner-containers.jpg'" alt="Cargo Survey, Inspection, and Supervision" />
+            </div>
+            <div class="service-card-body">
+              <h3>Cargo Survey, Inspection, and Supervision,</h3>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-img-wrap">
+              <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80" onerror="this.src='banner-ship.jpg'" alt="Rental and Sale of Tugboats and Vessels" />
+            </div>
+            <div class="service-card-body">
+              <h3>Rental and Sale of Tugboats and Vessels</h3>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-img-wrap">
+              <img src="banner-containers.jpg" alt="Coastal Shipping and International Maritime Transport Services" />
+            </div>
+            <div class="service-card-body">
+              <h3>Coastal Shipping and International Maritime Transport Services</h3>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-img-wrap">
+              <img src="https://images.unsplash.com/photo-1524522173746-f628baad3644?auto=format&fit=crop&w=800&q=80" onerror="this.src='banner-ship.jpg'" alt="Local Traffic Maritime Transport Services" />
+            </div>
+            <div class="service-card-body">
+              <h3>Local Traffic Maritime Transport Services</h3>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-img-wrap">
+              <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=80" onerror="this.src='banner-containers.jpg'" alt="Consolidation and Deconsolidation of Maritime Cargo" />
+            </div>
+            <div class="service-card-body">
+              <h3>Consolidation and Deconsolidation of Maritime Cargo</h3>
+              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Core / Characteristics Of Values -->
+    <section id="about" class="values-section">
+      <div class="container">
+        <div class="values-box reveal">
+          <div class="values-logo-wrap">
+            <img src="logo.png" alt="MSS - Mozambique Support Services" />
+          </div>
+          <div class="values-content">
+            <div class="eyebrow">Our Core</div>
+            <h2>Characteristics Of Values</h2>
+            <div class="values-tabs" role="tablist">
+              <button class="value-tab active" type="button" data-desc="We prioritize quality in all aspects of our services, maintaining the highest standards of safety for our employees, clients, and cargoes.">
+                Commitment to Quality and Safety
+              </button>
+              <button class="value-tab" type="button" data-desc="We continuously adopt modern logistics practices and coordinated workflows to deliver faster, more reliable freight and agency operations.">
+                Innovation and Efficiency
+              </button>
+              <button class="value-tab" type="button" data-desc="We operate with respect for local communities and maritime ecosystems across Mozambique's ports and logistics corridors.">
+                Social and Environmental Responsibility
+              </button>
+              <button class="value-tab" type="button" data-desc="We build lasting partnerships grounded in integrity, clear communication, and strict regulatory compliance.">
+                Ethics and Transparency
+              </button>
+            </div>
+            <p class="value-description" id="valueDesc">
+              We prioritize quality in all aspects of our services, maintaining the highest standards of safety for our employees, clients, and cargoes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Memberships (FDX & WTC) -->
+    <section class="memberships-section">
+      <div class="container">
+        <div class="memberships-bar reveal">
+          <div class="memberships-text">
+            <h3>Global Memberships &amp; Affiliations</h3>
+            <p>Proud member of FDX and WTC Alliance Platinum Partner, connecting your cargo worldwide.</p>
+          </div>
           <div class="memberships-logos">
             <img src="fdx-member.png" alt="FDX Member" />
             <img src="wtc-alliance.png" alt="WTC Alliance Platinum Partner" />
@@ -538,176 +1262,178 @@
       </div>
     </section>
 
-    <section id="services">
-      <div class="container">
-        <h2>Our Services</h2>
-        <p class="section-subtitle">Integrated solutions tailored to your operational needs.</p>
-        <div class="grid">
-          <div class="card">
-            <h3>Air Freight</h3>
-            <p>Fast and secure air transport for urgent and high-value cargo.</p>
+    <!-- Coral Testimonial Banner -->
+    <section class="testimonial-band-wrap">
+      <div class="testimonial-band reveal">
+        <div class="testimonial-quote-wrap">
+          <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="testimonial-text">
+            <h2>An excellent way to get started.</h2>
+            <p>
+              We just had a dream, A vision, All we had to do was to tell them our idea and that was our part,
+              The other parts and hard works was on their side and they did it absolutely.
+            </p>
+            <div class="testimonial-author">CEO</div>
           </div>
-          <div class="card">
-            <h3>Sea Freight</h3>
-            <p>Domestic and international ocean shipping with full shipment management.</p>
-          </div>
-          <div class="card">
-            <h3>Customs Clearance</h3>
-            <p>Streamlined customs procedures for smooth imports and exports without delays.</p>
-          </div>
-          <div class="card">
-            <h3>Land Transport &amp; Freight</h3>
-            <p>Reliable road haulage for general and heavy-duty cargo.</p>
-          </div>
-          <div class="card">
-            <h3>Warehousing Facility</h3>
-            <p>Secure, organized facilities for storage, inventory control, and cargo handling.</p>
-          </div>
-          <div class="card">
-            <h3>Manpower Supply</h3>
-            <p>Skilled and reliable personnel to support industrial and logistics operations.</p>
-          </div>
-          <div class="card">
-            <h3>SOC Services</h3>
-            <p>Management and operation of Shipper Owned Containers (SOC).</p>
-          </div>
-          <div class="card">
-            <h3>Logistics &amp; Distribution</h3>
-            <p>Efficient planning and delivery across your entire supply chain.</p>
-          </div>
-          <div class="card">
-            <h3>Project Cargo</h3>
-            <p>Specialized transport for heavy, oversized, or out-of-gauge cargo.</p>
-          </div>
-          <div class="card">
-            <h3>Container Refurbishing</h3>
-            <p>Repair, maintenance, and modification of containers for maximum durability.</p>
-          </div>
-          <div class="card">
-            <h3>Break-Bulk Chartering</h3>
-            <p>Dedicated chartering solutions for loose and non-containerized cargo.</p>
-          </div>
-          <div class="card">
-            <h3>Material Handling Equipment Supply</h3>
-            <p>Supply of specialized equipment for loading, unloading, and cargo handling.</p>
-          </div>
+        </div>
+        <div class="testimonial-image">
+          <img src="banner-plane.jpg" alt="MSS Air Cargo Operations" />
         </div>
       </div>
     </section>
 
-    <section id="contact">
+    <!-- Why MSS -->
+    <section class="why-section">
       <div class="container">
-        <h2>Contact Us</h2>
-        <p class="section-subtitle">Get in touch with our team to request a quote or ask any questions.</p>
-        <div class="contato-wrapper">
-          <div class="contato-info">
-            <h3>Direct Contact</h3>
-            <p><strong>Company:</strong> MSS - Mozambique Support Services</p>
-            <p><strong>Phone:</strong> <a href="tel:+258845310505">+258 84 531 0505</a></p>
-            <p><strong>Secondary Phone:</strong> <a href="tel:+258848022774">+258 84 802 2774</a></p>
-            <p><strong>Email:</strong> <a href="mailto:info@msservices.co.mz">info@msservices.co.mz</a></p>
-            <p><strong>Website:</strong> <a href="https://www.msservices.co.mz" target="_blank" rel="noopener">www.msservices.co.mz</a></p>
+        <div class="why-grid">
+          <div class="why-content reveal">
+            <h2>Why MSS-MOZAMBIQUE SUPPORT SERVICES. LDA?</h2>
+            <ul class="why-list">
+              <li>
+                With years of experience in the maritime and logistics industry, MSS has developed deep expertise in
+                providing tailored solutions for our clients' needs. Our team is well-versed in navigating complex
+                logistics challenges and ensuring smooth operations.
+              </li>
+              <li>
+                MSS offers a comprehensive suite of services covering all aspects of maritime support and logistics,
+                from agency representation to cargo handling, stevedoring, and vessel management. Clients can rely on
+                us for end-to-end solutions.
+              </li>
+              <li>
+                Safety is paramount at MSS. We adhere to stringent safety protocols and international standards,
+                ensuring the protection of personnel, cargo, and the environment throughout our operations.
+              </li>
+            </ul>
+            <a href="#book-appointment" class="btn-coral">Talk With An Advisor</a>
           </div>
 
-          <form class="contato-form" id="formContato">
-            <div>
-              <label for="nome">Name</label>
-              <input type="text" id="nome" name="nome" placeholder="Your name" required />
+          <div class="why-image-wrap reveal">
+            <div class="why-image-arcs" aria-hidden="true"></div>
+            <div class="why-image-card">
+              <img src="team-workers.jpg" alt="MSS Operations Team" />
             </div>
-            <div>
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="you@email.com" required />
-            </div>
-            <div>
-              <label for="mensagem">Message</label>
-              <textarea id="mensagem" name="mensagem" rows="4" placeholder="Describe the service you need..." required></textarea>
-            </div>
-            <button type="submit">Send Message</button>
-            <p class="status-msg" id="statusMsg">Message sent successfully! We will get back to you shortly.</p>
-          </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <!-- Footer -->
+  <footer id="contact">
     <div class="container">
-      <p>&copy; 2026 MSS - Mozambique Support Services &bull; <a href="tel:+258845310505">+258 84 531 0505</a> / <a href="tel:+258848022774">+258 84 802 2774</a> &bull; <a href="mailto:info@msservices.co.mz">info@msservices.co.mz</a></p>
+      <div class="footer-top">
+        <div class="footer-cta">
+          <h2>Reliability<br />and Efficiency.</h2>
+          <a href="#book-appointment" class="btn-coral">Contact Us</a>
+        </div>
+        <div class="footer-testimonial">
+          <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>
+            We just had a dream, A vision, All we had to do was to tell them our idea and that was our part,
+            The other parts and hard works was on their side and they did it absolutely great.
+          </p>
+          <div class="footer-ceo">
+            <span class="footer-ceo-badge">CEO</span>
+            <span>CEO</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-middle">
+        <a href="#home" class="footer-logo">
+          <img src="logo.png" alt="MSS - Mozambique Support Services" />
+        </a>
+        <nav class="footer-nav">
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact Us</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-contact-cols">
+          <p>
+            Rua Dar-es-Salaam,<br />
+            n&ordm; 80, Sommerschield,<br />
+            Maputo
+          </p>
+          <p>
+            Tel: <a href="tel:+258845310505">(+258) 84 531 0505</a> / <a href="tel:+258848022774">84 802 2774</a><br />
+            Email: <a href="mailto:info@msservices.co.mz">info@msservices.co.mz</a>
+          </p>
+        </div>
+
+        <div class="social-links" aria-label="Social media">
+          <a href="https://www.msservices.co.mz" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://www.msservices.co.mz" target="_blank" rel="noopener" aria-label="Twitter">t</a>
+          <a href="https://www.msservices.co.mz" target="_blank" rel="noopener" aria-label="Instagram">in</a>
+        </div>
+      </div>
+
+      <p class="footer-copy">&copy; 2026 MSS - Mozambique Support Services. All rights reserved.</p>
     </div>
   </footer>
 
   <script>
+    // Mobile nav toggle
     (function () {
-      const slides = document.querySelectorAll(".hero-slide");
-      const dots = document.querySelectorAll(".carousel-dot");
-      const prevBtn = document.querySelector(".carousel-btn.prev");
-      const nextBtn = document.querySelector(".carousel-btn.next");
-      let current = 0;
-      let timer;
-
-      function showSlide(index) {
-        slides[current].classList.remove("active");
-        dots[current].classList.remove("active");
-        current = (index + slides.length) % slides.length;
-        slides[current].classList.add("active");
-        dots[current].classList.add("active");
-      }
-
-      function startAutoPlay() {
-        clearInterval(timer);
-        timer = setInterval(function () {
-          showSlide(current + 1);
-        }, 4500);
-      }
-
-      prevBtn.addEventListener("click", function () {
-        showSlide(current - 1);
-        startAutoPlay();
+      const toggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+      toggle.addEventListener("click", function () {
+        navLinks.classList.toggle("open");
       });
-
-      nextBtn.addEventListener("click", function () {
-        showSlide(current + 1);
-        startAutoPlay();
-      });
-
-      dots.forEach(function (dot, idx) {
-        dot.addEventListener("click", function () {
-          showSlide(idx);
-          startAutoPlay();
+      navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          navLinks.classList.remove("open");
         });
       });
-
-      startAutoPlay();
     })();
 
-    document.getElementById("formContato").addEventListener("submit", function (event) {
+    // Core Values interactive tabs
+    (function () {
+      const tabs = document.querySelectorAll(".value-tab");
+      const desc = document.getElementById("valueDesc");
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          tabs.forEach(function (t) {
+            t.classList.remove("active");
+          });
+          tab.classList.add("active");
+          desc.style.opacity = "0";
+          setTimeout(function () {
+            desc.textContent = tab.getAttribute("data-desc");
+            desc.style.opacity = "1";
+          }, 150);
+        });
+      });
+    })();
+
+    // Appointment form mailto
+    document.getElementById("formAppointment").addEventListener("submit", function (event) {
       event.preventDefault();
-      const name = document.getElementById("nome").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const message = document.getElementById("mensagem").value.trim();
-      const subject = encodeURIComponent("Website Inquiry from " + name);
-      const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
+      const name = document.getElementById("appName").value.trim();
+      const email = document.getElementById("appEmail").value.trim();
+      const phone = document.getElementById("appPhone").value.trim();
+      const subject = encodeURIComponent("Appointment Request from " + name);
+      const body = encodeURIComponent(
+        "Name: " + name + "\nEmail: " + email + "\nPhone: " + (phone || "Not provided")
+      );
 
       window.location.href = "mailto:info@msservices.co.mz?subject=" + subject + "&body=" + body;
-      document.getElementById("statusMsg").style.display = "block";
+      document.getElementById("appointmentStatus").style.display = "block";
       this.reset();
     });
 
+    // Scroll reveal animations
     (function () {
-      const revealTargets = document.querySelectorAll(
-        ".sobre-box, .memberships-box, .card, .contato-info, .contato-form"
-      );
-
-      revealTargets.forEach(function (el) {
-        el.classList.add("reveal");
-      });
-
-      document.querySelectorAll(".grid .card").forEach(function (card, index) {
-        card.style.transitionDelay = (index % 4) * 70 + "ms";
+      const targets = document.querySelectorAll(".reveal");
+      document.querySelectorAll(".services-grid .service-card").forEach(function (card, idx) {
+        card.style.transitionDelay = (idx % 4) * 70 + "ms";
       });
 
       if (!("IntersectionObserver" in window)) {
-        revealTargets.forEach(function (el) {
+        targets.forEach(function (el) {
           el.classList.add("visible");
         });
         return;
@@ -722,10 +1448,10 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
       );
 
-      revealTargets.forEach(function (el) {
+      targets.forEach(function (el) {
         observer.observe(el);
       });
     })();
