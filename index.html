@@ -57,11 +57,30 @@
       padding: 0 24px;
     }
 
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--coral), var(--burgundy));
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+
     /* Header */
     header {
-      position: relative;
-      background-color: #ffffff;
+      position: sticky;
+      top: 0;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       z-index: 30;
+      transition: box-shadow 0.25s ease;
+    }
+
+    header.scrolled {
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
     }
 
     .header-mint-accent {
@@ -140,6 +159,8 @@
 
     /* Buttons */
     .btn-coral {
+      position: relative;
+      overflow: hidden;
       display: inline-block;
       background-color: var(--coral);
       color: #ffffff;
@@ -152,10 +173,29 @@
       transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
     }
 
+    .btn-coral::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-coral:hover::before {
+      left: 140%;
+    }
+
     .btn-coral:hover {
       background-color: var(--coral-dark);
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(235, 77, 85, 0.28);
+    }
+
+    .btn-coral:active {
+      transform: translateY(0) scale(0.98);
     }
 
     /* Hero Section */
@@ -183,6 +223,26 @@
       overflow: hidden;
     }
 
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     /* Geometric circles on hero-left */
     .hero-circle-coral {
       position: absolute;
@@ -194,6 +254,7 @@
       top: 44%;
       opacity: 0.85;
       pointer-events: none;
+      animation: floatSlow 6s ease-in-out infinite;
     }
 
     .hero-circle-dark {
@@ -206,6 +267,7 @@
       bottom: 40px;
       opacity: 0.9;
       pointer-events: none;
+      animation: floatSlow 8s ease-in-out infinite reverse;
     }
 
     .hero-content {
@@ -220,6 +282,7 @@
       color: #111827;
       margin-bottom: 18px;
       letter-spacing: -0.02em;
+      animation: fadeUp 0.65s ease both;
     }
 
     .hero-heading-ring {
@@ -233,6 +296,11 @@
       line-height: 1.7;
       max-width: 400px;
       margin-bottom: 28px;
+      animation: fadeUp 0.65s ease 0.12s both;
+    }
+
+    .hero-content .btn-coral {
+      animation: fadeUp 0.65s ease 0.24s both;
     }
 
     .hero-right {
@@ -434,6 +502,7 @@
     }
 
     .service-card {
+      position: relative;
       background-color: #ffffff;
       border-radius: 12px;
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
@@ -441,12 +510,29 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--coral), var(--navy));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
     }
 
     .service-card:hover {
       transform: translateY(-6px);
       box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
+    }
+
+    .service-card:hover::after {
+      transform: scaleX(1);
     }
 
     .service-img-wrap {
@@ -694,6 +780,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .testimonial-image:hover img {
+      transform: scale(1.05);
     }
 
     /* Why MSS Section */
@@ -730,6 +821,12 @@
       font-size: 0.88rem;
       color: var(--text-body);
       line-height: 1.65;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .why-list li:hover {
+      transform: translateX(4px);
+      color: var(--text-dark);
     }
 
     .why-list li::before {
@@ -919,6 +1016,39 @@
     .footer-copy {
       font-size: 0.78rem;
       opacity: 0.75;
+    }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--coral);
+      color: #ffffff;
+      border: none;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(235, 77, 85, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background-color 0.2s ease;
+      z-index: 40;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background-color: var(--coral-dark);
+      transform: translateY(-2px);
     }
 
     /* Scroll Reveal */
@@ -1209,10 +1339,21 @@
 
       .reveal,
       .service-card,
+      .service-card::after,
       .service-img-wrap img,
       .btn-coral,
-      .hero-image-frame img {
+      .btn-coral::before,
+      .hero-image-frame img,
+      .testimonial-image img,
+      .why-list li,
+      .hero-circle-coral,
+      .hero-circle-dark,
+      .hero-content h1,
+      .hero-content p,
+      .hero-content .btn-coral,
+      .back-to-top {
         transition: none;
+        animation: none;
         transform: none;
       }
 
@@ -1223,8 +1364,9 @@
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <header>
+  <header id="siteHeader">
     <div class="header-mint-accent" aria-hidden="true"></div>
     <div class="container nav">
       <a href="#home" class="logo">
@@ -1542,6 +1684,8 @@
     </div>
   </footer>
 
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">&uarr;</button>
+
   <script>
     // Mobile nav toggle
     (function () {
@@ -1621,6 +1765,42 @@
       targets.forEach(function (el) {
         observer.observe(el);
       });
+    })();
+
+    // Scroll progress bar, sticky header shadow, back-to-top, and active nav link
+    (function () {
+      const progressBar = document.getElementById("scrollProgress");
+      const header = document.getElementById("siteHeader");
+      const backToTop = document.getElementById("backToTop");
+      const sections = document.querySelectorAll("main section[id], footer[id]");
+      const navAnchors = document.querySelectorAll(".nav-links a");
+
+      function onScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = percent + "%";
+
+        header.classList.toggle("scrolled", scrollTop > 20);
+        backToTop.classList.toggle("show", scrollTop > 450);
+
+        let currentId = "home";
+        sections.forEach(function (sec) {
+          if (scrollTop >= sec.offsetTop - 160) {
+            currentId = sec.getAttribute("id");
+          }
+        });
+
+        navAnchors.forEach(function (link) {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+        });
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      onScroll();
     })();
   </script>
 
