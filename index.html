@@ -984,8 +984,20 @@
     }
 
     @media (max-width: 680px) {
+      .container {
+        padding: 0 18px;
+      }
+
       .header-mint-accent {
         display: none;
+      }
+
+      .nav {
+        height: 68px;
+      }
+
+      .logo img {
+        height: 38px;
       }
 
       .menu-toggle {
@@ -995,7 +1007,7 @@
       .nav-links {
         display: none;
         position: absolute;
-        top: 82px;
+        top: 68px;
         left: 0;
         right: 0;
         background-color: #ffffff;
@@ -1010,28 +1022,183 @@
         display: flex;
       }
 
+      .hero-wrapper {
+        padding-bottom: 56px;
+      }
+
+      .hero-left {
+        padding: 40px 20px 44px;
+        border-bottom-right-radius: 32px;
+      }
+
+      .hero-circle-coral {
+        width: 72px;
+        height: 72px;
+        left: auto;
+        right: -20px;
+        top: 24px;
+        opacity: 0.45;
+      }
+
+      .hero-circle-dark {
+        width: 100px;
+        height: 100px;
+        left: -55px;
+        bottom: -35px;
+        opacity: 0.55;
+      }
+
+      .hero-image-frame {
+        min-height: 230px;
+        height: 230px;
+        border-top-left-radius: 32px;
+      }
+
+      .appointment-card-wrap {
+        margin-top: -32px;
+      }
+
+      .appointment-card {
+        padding: 26px 20px 28px;
+      }
+
+      .appointment-decor-dots {
+        display: none;
+      }
+
+      .appointment-decor-circle {
+        width: 64px;
+        height: 64px;
+        top: -28px;
+        right: 40px;
+      }
+
+      .appointment-decor-arcs {
+        width: 76px;
+        height: 76px;
+        top: -24px;
+        right: -24px;
+      }
+
+      .services-section {
+        padding: 56px 0 64px;
+      }
+
+      .services-decor-arcs {
+        display: none;
+      }
+
+      .services-header {
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+
       .services-grid,
       .appointment-form,
       .values-tabs {
         grid-template-columns: 1fr;
       }
 
-      .appointment-card {
-        padding: 28px 20px;
+      .appointment-form .btn-coral,
+      .why-content .btn-coral,
+      .hero-content .btn-coral {
+        width: 100%;
+        text-align: center;
+      }
+
+      .values-section {
+        padding: 10px 0 56px;
       }
 
       .values-box {
-        padding: 40px 24px;
-        border-radius: 40px 0 40px 0;
+        padding: 36px 20px;
+        border-radius: 36px 0 36px 0;
+        gap: 24px;
+      }
+
+      .values-logo-wrap img {
+        max-width: 170px;
+      }
+
+      .memberships-section {
+        padding: 0 0 56px;
       }
 
       .memberships-bar {
+        padding: 24px 20px;
         justify-content: center;
         text-align: center;
       }
 
       .memberships-logos {
         justify-content: center;
+        gap: 24px;
+      }
+
+      .memberships-logos img {
+        max-height: 48px;
+      }
+
+      .testimonial-band-wrap {
+        padding: 0 18px 56px;
+      }
+
+      .testimonial-band {
+        padding: 36px 22px;
+        gap: 28px;
+        border-top-left-radius: 36px;
+      }
+
+      .testimonial-quote-wrap {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .testimonial-image {
+        height: 210px;
+      }
+
+      .why-section {
+        padding: 10px 0 64px;
+      }
+
+      .why-grid {
+        gap: 32px;
+      }
+
+      .why-image-card img {
+        max-height: 280px;
+      }
+
+      .why-image-arcs {
+        width: 180px;
+        height: 180px;
+      }
+
+      footer {
+        padding: 48px 0 28px;
+      }
+
+      .footer-top {
+        gap: 28px;
+        padding-bottom: 32px;
+      }
+
+      .footer-middle {
+        padding: 24px 0;
+      }
+
+      .footer-nav {
+        flex-wrap: wrap;
+        gap: 14px 22px;
+      }
+
+      .footer-bottom {
+        align-items: flex-start;
+      }
+
+      .footer-contact-cols {
+        gap: 20px 32px;
       }
     }
 
