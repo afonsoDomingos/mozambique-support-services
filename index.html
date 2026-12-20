@@ -963,23 +963,27 @@
     }
 
     .footer-ceo {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       font-size: 0.85rem;
       font-weight: 700;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .footer-ceo-badge {
-      width: 34px;
-      height: 34px;
+    .footer-ceo:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+      text-decoration: underline;
+    }
+
+    .footer-ceo-avatar {
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background-color: rgba(255, 255, 255, 0.2);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 800;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
     }
 
     .footer-middle {
@@ -1070,7 +1074,21 @@
 
     .footer-copy {
       font-size: 0.78rem;
-      opacity: 0.75;
+      opacity: 0.82;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .footer-copy a {
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .footer-copy a:hover {
+      opacity: 1;
     }
 
     /* Back to Top */
@@ -1656,7 +1674,7 @@
               We just had a dream, A vision, All we had to do was to tell them our idea and that was our part,
               The other parts and hard works was on their side and they did it absolutely.
             </p>
-            <div class="testimonial-author">CEO</div>
+            <a class="testimonial-author" href="https://www.linkedin.com/in/otilio-jorge-105b7096/" target="_blank" rel="noopener">CEO</a>
           </div>
         </div>
         <div class="testimonial-image">
@@ -1715,10 +1733,10 @@
             We just had a dream, A vision, All we had to do was to tell them our idea and that was our part,
             The other parts and hard works was on their side and they did it absolutely great.
           </p>
-          <div class="footer-ceo">
-            <span class="footer-ceo-badge">CEO</span>
+          <a class="footer-ceo" href="https://www.linkedin.com/in/otilio-jorge-105b7096/" target="_blank" rel="noopener">
+            <img class="footer-ceo-avatar" src="ceo.png" alt="CEO - Otilio Jorge" />
             <span>CEO</span>
-          </div>
+          </a>
         </div>
       </div>
 
@@ -1754,7 +1772,10 @@
         </div>
       </div>
 
-      <p class="footer-copy">&copy; 2026 MSS - Mozambique Support Services. All rights reserved.</p>
+      <div class="footer-copy">
+        <span>&copy; 2026 MSS - Mozambique Support Services. All rights reserved.</span>
+        <span>Powered by <a href="https://www.linkedin.com/in/afonso-domingos-6b59361a5/" target="_blank" rel="noopener">Afonso Domingos</a></span>
+      </div>
     </div>
   </footer>
 
