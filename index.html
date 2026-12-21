@@ -317,13 +317,24 @@
       font-size: 0.94rem;
       color: var(--text-body);
       line-height: 1.7;
-      max-width: 400px;
-      margin-bottom: 28px;
+      max-width: 440px;
+      margin-bottom: 18px;
       animation: heroTextIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
     }
 
+    .hero-tagline {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.01em;
+      border-left: 3px solid var(--coral);
+      padding-left: 12px;
+      margin-bottom: 26px;
+      animation: heroTextIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.54s both;
+    }
+
     .hero-content .btn-coral {
-      animation: heroTextIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
+      animation: heroTextIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.66s both;
     }
 
     .hero-right {
@@ -1469,6 +1480,7 @@
       .hero-eyebrow,
       .hero-content h1,
       .hero-content p,
+      .hero-tagline,
       .hero-content .btn-coral,
       .back-to-top {
         transition: none;
@@ -1513,8 +1525,11 @@
             <div class="hero-eyebrow">FREIGHT FORWARDING &middot; CUSTOMS &middot; PROJECTS &middot; WAREHOUSING</div>
             <h1>Linking Mozambique to the world.</h1>
             <p>
-              Ocean, air, road and rail freight, with in-house customs brokerage
+              Ocean, air, road and rail freight, with in-house customs brokerage and logistics sector, we operate as a
+              freight forwarder; whatever your requirements may be, we are equipped to provide integrated services and
+              door-to-door transport solutions for import, export, and cross-trade shipments.
             </p>
+            <div class="hero-tagline">Your cargo, our solution</div>
             <a href="#services" class="btn-coral">Read More</a>
           </div>
         </div>
@@ -1798,11 +1813,6 @@
 
       <div class="footer-bottom">
         <div class="footer-contact-cols">
-          <p>
-            Rua Dar-es-Salaam,<br />
-            n&ordm; 80, Sommerschield,<br />
-            Maputo
-          </p>
           <p>
             Tel: <a href="tel:+258845310505">(+258) 84 531 0505</a><br />
             Email: <a href="mailto:info@msservices.co.mz">info@msservices.co.mz</a>
