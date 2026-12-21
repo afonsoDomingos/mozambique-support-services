@@ -243,6 +243,19 @@
       }
     }
 
+    @keyframes heroTextIn {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+        filter: blur(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
     /* Geometric circles on hero-left */
     .hero-circle-coral {
       position: absolute;
@@ -282,7 +295,7 @@
       text-transform: uppercase;
       color: var(--coral);
       margin-bottom: 14px;
-      animation: fadeUp 0.65s ease both;
+      animation: heroTextIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
     }
 
     .hero-content h1 {
@@ -292,7 +305,7 @@
       color: #111827;
       margin-bottom: 18px;
       letter-spacing: -0.02em;
-      animation: fadeUp 0.65s ease both;
+      animation: heroTextIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
     }
 
     .hero-heading-ring {
@@ -306,11 +319,11 @@
       line-height: 1.7;
       max-width: 400px;
       margin-bottom: 28px;
-      animation: fadeUp 0.65s ease 0.12s both;
+      animation: heroTextIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
     }
 
     .hero-content .btn-coral {
-      animation: fadeUp 0.65s ease 0.24s both;
+      animation: heroTextIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
     }
 
     .hero-right {
@@ -1453,6 +1466,7 @@
       .why-list li,
       .hero-circle-coral,
       .hero-circle-dark,
+      .hero-eyebrow,
       .hero-content h1,
       .hero-content p,
       .hero-content .btn-coral,
@@ -1460,6 +1474,7 @@
         transition: none;
         animation: none;
         transform: none;
+        filter: none;
       }
 
       .reveal {
