@@ -837,11 +837,43 @@
       border-radius: 14px;
       padding: 28px 36px;
       display: flex;
+      flex-direction: column;
+      gap: 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .memberships-top {
+      display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 24px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .memberships-photos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .membership-photo-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      background-color: var(--surface-grey);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .membership-photo-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .membership-photo-card:hover img {
+      transform: scale(1.03);
     }
 
     .memberships-text h3 {
@@ -1452,8 +1484,19 @@
 
       .memberships-bar {
         padding: 24px 20px;
-        justify-content: center;
         text-align: center;
+      }
+
+      .memberships-top {
+        justify-content: center;
+      }
+
+      .memberships-photos {
+        grid-template-columns: 1fr;
+      }
+
+      .membership-photo-card img {
+        height: 240px;
       }
 
       .memberships-logos {
@@ -1610,15 +1653,6 @@
         <div class="hero-right">
           <div class="hero-image-frame" id="heroCarousel">
             <img class="hero-slide-img active" src="banner-containers.jpg" alt="MSS Shipping Containers" />
-            <img class="hero-slide-img" src="banner-ship.jpg" alt="MSS Cargo Ship" />
-            <div class="hero-carousel-controls" aria-label="Banner controls">
-              <button class="hero-carousel-btn" type="button" id="heroPrev" aria-label="Previous banner">&#10094;</button>
-              <div class="hero-carousel-dots" id="heroDots">
-                <button class="hero-carousel-dot active" type="button" aria-label="MSS Containers"></button>
-                <button class="hero-carousel-dot" type="button" aria-label="MSS Cargo Ship"></button>
-              </div>
-              <button class="hero-carousel-btn" type="button" id="heroNext" aria-label="Next banner">&#10095;</button>
-            </div>
           </div>
         </div>
       </div>
@@ -1636,7 +1670,7 @@
             <input type="tel" id="appPhone" placeholder="Your Phone Number" />
             <button type="submit" class="btn-coral">Send Request</button>
           </form>
-          <p class="appointment-status" id="appointmentStatus">Request prepared! Your email client will open to send directly to info@msservices.co.mz.</p>
+          <p class="appointment-status" id="appointmentStatus">Request prepared! Your email client will open to send directly to info@msservices.co.mz and sales@msservices.co.mz.</p>
         </div>
       </div>
     </section>
@@ -1668,7 +1702,7 @@
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="banner-plane.jpg" alt="Air Cargo Agency" />
+              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" onerror="this.src='banner-containers.jpg'" alt="Air Cargo Agency" />
             </div>
             <div class="service-card-body">
               <h3>Air Cargo Agency</h3>
@@ -1678,7 +1712,7 @@
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="banner-ship.jpg" alt="Freight and Chartering of Goods" />
+              <img src="banner-containers.jpg" alt="Freight and Chartering of Goods" />
             </div>
             <div class="service-card-body">
               <h3>Freight and Chartering of Goods</h3>
@@ -1698,7 +1732,7 @@
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80" onerror="this.src='banner-ship.jpg'" alt="Rental and Sale of Tugboats and Vessels" />
+              <img src="team-workers.jpg" alt="Rental and Sale of Tugboats and Vessels" />
             </div>
             <div class="service-card-body">
               <h3>Rental and Sale of Tugboats and Vessels</h3>
@@ -1718,7 +1752,7 @@
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="https://images.unsplash.com/photo-1524522173746-f628baad3644?auto=format&fit=crop&w=800&q=80" onerror="this.src='banner-ship.jpg'" alt="Local Traffic Maritime Transport Services" />
+              <img src="service-trucks.jpg" alt="Local Traffic Maritime Transport Services" />
             </div>
             <div class="service-card-body">
               <h3>Local Traffic Maritime Transport Services</h3>
@@ -1820,13 +1854,23 @@
     <section class="memberships-section">
       <div class="container">
         <div class="memberships-bar reveal">
-          <div class="memberships-text">
-            <h3>Global Memberships &amp; Affiliations</h3>
-            <p>Proud member of FDX and WTC Alliance Platinum Partner, connecting your cargo worldwide.</p>
+          <div class="memberships-top">
+            <div class="memberships-text">
+              <h3>Global Memberships &amp; Affiliations</h3>
+              <p>Proud member of FDX and WTC Alliance, connecting your cargo worldwide.</p>
+            </div>
+            <div class="memberships-logos">
+              <img src="fdx-member.png" alt="FDX Member" />
+              <img src="wtc-alliance.png" alt="WTC Alliance Member" />
+            </div>
           </div>
-          <div class="memberships-logos">
-            <img src="fdx-member.png" alt="FDX Member" />
-            <img src="wtc-alliance.png" alt="WTC Alliance Platinum Partner" />
+          <div class="memberships-photos">
+            <div class="membership-photo-card">
+              <img src="wtc-conference.jpg" alt="WTC Alliance Annual Conference" />
+            </div>
+            <div class="membership-photo-card">
+              <img src="fdx-network.jpg" alt="FDX Logistics Network" />
+            </div>
           </div>
         </div>
       </div>
@@ -1847,7 +1891,7 @@
           </div>
         </div>
         <div class="testimonial-image">
-          <img src="banner-plane.jpg" alt="MSS Air Cargo Operations" />
+          <img src="banner-containers.jpg" alt="MSS Logistics and Container Operations" />
         </div>
       </div>
     </section>
@@ -1924,7 +1968,7 @@
         <div class="footer-contact-cols">
           <p>
             Tel: <a href="tel:+258845310505">(+258) 84 531 0505</a> / <a href="tel:+25887124912">+258 87 124 912</a><br />
-            Email: <a href="mailto:info@msservices.co.mz">info@msservices.co.mz</a>
+            Email: <a href="mailto:info@msservices.co.mz">info@msservices.co.mz</a> / <a href="mailto:sales@msservices.co.mz">sales@msservices.co.mz</a>
           </p>
         </div>
 
@@ -1988,7 +2032,7 @@
         "Name: " + name + "\nEmail: " + email + "\nPhone: " + (phone || "Not provided")
       );
 
-      window.location.href = "mailto:info@msservices.co.mz?subject=" + subject + "&body=" + body;
+      window.location.href = "mailto:info@msservices.co.mz,sales@msservices.co.mz?subject=" + subject + "&body=" + body;
       document.getElementById("appointmentStatus").style.display = "block";
       this.reset();
     });
