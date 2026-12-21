@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="MSS - Mozambique Support Services. Shipping Agents, Freight Forwarding, Air & Sea Cargo, Customs Clearance, and Logistics Solutions in Mozambique." />
   <title>MSS - Mozambique Support Services | Shipping Agents &amp; Freight Forwarding</title>
   <link rel="icon" type="image/png" href="logo.png" />
@@ -1596,7 +1597,7 @@
         <a href="#about">About Us</a>
         <a href="#services">Services</a>
         <a href="#contact">Contact Us</a>
-        <a href="https://www.linkedin.com/company/mozambique-support-services" target="_blank" rel="noopener" class="nav-social" aria-label="LinkedIn">
+        <a href="https://www.linkedin.com/company/mozambique-support-services" target="_blank" rel="noopener noreferrer" class="nav-social" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.38 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
           </svg>
@@ -1658,9 +1659,9 @@
           <h2>Book an Appointment</h2>
           <p>Please complete the details below and then click on submit and we'll be in contact.</p>
           <form class="appointment-form" id="formAppointment">
-            <input type="text" id="appName" placeholder="Your Name (required)" required />
-            <input type="email" id="appEmail" placeholder="Your Email (required)" required />
-            <input type="tel" id="appPhone" placeholder="Your Phone Number" />
+            <input type="text" id="appName" placeholder="Your Name (required)" maxlength="100" autocomplete="name" required />
+            <input type="email" id="appEmail" placeholder="Your Email (required)" maxlength="150" autocomplete="email" required />
+            <input type="tel" id="appPhone" placeholder="Your Phone Number" maxlength="30" autocomplete="tel" />
             <button type="submit" class="btn-coral">Send Request</button>
           </form>
           <p class="appointment-status" id="appointmentStatus">Request prepared! Your email client will open to send directly to info@msservices.co.mz and sales@msservices.co.mz.</p>
@@ -1991,9 +1992,9 @@
         </div>
 
         <div class="social-links" aria-label="Social media">
-          <a href="https://www.msservices.co.mz" target="_blank" rel="noopener" aria-label="Facebook">f</a>
-          <a href="https://www.msservices.co.mz" target="_blank" rel="noopener" aria-label="Twitter">t</a>
-          <a href="https://www.linkedin.com/company/mozambique-support-services" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+          <a href="https://www.msservices.co.mz" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+          <a href="https://www.msservices.co.mz" target="_blank" rel="noopener noreferrer" aria-label="Twitter">t</a>
+          <a href="https://www.linkedin.com/company/mozambique-support-services" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
         </div>
       </div>
 
@@ -2005,142 +2006,7 @@
 
   <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">&uarr;</button>
 
-  <script>
-    // Mobile nav toggle
-    (function () {
-      const toggle = document.getElementById("menuToggle");
-      const navLinks = document.getElementById("navLinks");
-      toggle.addEventListener("click", function () {
-        navLinks.classList.toggle("open");
-      });
-      navLinks.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", function () {
-          navLinks.classList.remove("open");
-        });
-      });
-    })();
-
-    // Core Values interactive tabs
-    (function () {
-      const tabs = document.querySelectorAll(".value-tab");
-      const desc = document.getElementById("valueDesc");
-      tabs.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          tabs.forEach(function (t) {
-            t.classList.remove("active");
-          });
-          tab.classList.add("active");
-          desc.style.opacity = "0";
-          setTimeout(function () {
-            desc.textContent = tab.getAttribute("data-desc");
-            desc.style.opacity = "1";
-          }, 150);
-        });
-      });
-    })();
-
-    // Appointment form mailto
-    document.getElementById("formAppointment").addEventListener("submit", function (event) {
-      event.preventDefault();
-      const name = document.getElementById("appName").value.trim();
-      const email = document.getElementById("appEmail").value.trim();
-      const phone = document.getElementById("appPhone").value.trim();
-      const subject = encodeURIComponent("Appointment Request from " + name);
-      const body = encodeURIComponent(
-        "Name: " + name + "\nEmail: " + email + "\nPhone: " + (phone || "Not provided")
-      );
-
-      window.location.href = "mailto:info@msservices.co.mz,sales@msservices.co.mz?subject=" + subject + "&body=" + body;
-      document.getElementById("appointmentStatus").style.display = "block";
-      this.reset();
-    });
-
-    // Scroll reveal animations
-    (function () {
-      const targets = document.querySelectorAll(".reveal");
-      document.querySelectorAll(".services-grid .service-card").forEach(function (card, idx) {
-        card.style.transitionDelay = (idx % 4) * 70 + "ms";
-      });
-
-      if (!("IntersectionObserver" in window)) {
-        targets.forEach(function (el) {
-          el.classList.add("visible");
-        });
-        return;
-      }
-
-      const observer = new IntersectionObserver(
-        function (entries, obs) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              obs.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-
-      targets.forEach(function (el) {
-        observer.observe(el);
-      });
-    })();
-
-    // Scroll progress bar, sticky header shadow, back-to-top, and active nav link
-    (function () {
-      const progressBar = document.getElementById("scrollProgress");
-      const header = document.getElementById("siteHeader");
-      const backToTop = document.getElementById("backToTop");
-      const sections = document.querySelectorAll("main section[id], footer[id]");
-      const navAnchors = document.querySelectorAll(".nav-links a");
-
-      function onScroll() {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-        progressBar.style.width = percent + "%";
-
-        header.classList.toggle("scrolled", scrollTop > 20);
-        backToTop.classList.toggle("show", scrollTop > 450);
-
-        let currentId = "home";
-        sections.forEach(function (sec) {
-          if (scrollTop >= sec.offsetTop - 160) {
-            currentId = sec.getAttribute("id");
-          }
-        });
-
-        navAnchors.forEach(function (link) {
-          link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
-        });
-      }
-
-      window.addEventListener("scroll", onScroll, { passive: true });
-      backToTop.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-      onScroll();
-    })();
-
-    // Ensure hero background video autoplays
-    (function () {
-      const video = document.getElementById("heroVideo");
-      if (!video) return;
-      video.muted = true;
-      const tryPlay = function () {
-        const p = video.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(function () {});
-        }
-      };
-      if (video.readyState >= 2) {
-        tryPlay();
-      } else {
-        video.addEventListener("canplay", tryPlay, { once: true });
-      }
-      tryPlay();
-    })();
-  </script>
+  <script src="app.js" defer></script>
 
 </body>
 </html>
