@@ -71,28 +71,19 @@
 
     /* Header */
     header {
-      position: sticky;
+      position: fixed;
       top: 0;
-      background-color: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
+      left: 0;
+      right: 0;
+      background-color: transparent;
       z-index: 30;
-      transition: box-shadow 0.25s ease;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
     }
 
     header.scrolled {
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
-    }
-
-    .header-mint-accent {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 52%;
-      height: 54px;
-      background-color: var(--surface-mint);
-      border-bottom-left-radius: 40px;
-      z-index: 0;
-      pointer-events: none;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
     }
 
     .nav {
@@ -107,6 +98,12 @@
     .logo img {
       height: 48px;
       width: auto;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+      transition: filter 0.3s ease;
+    }
+
+    header.scrolled .logo img {
+      filter: none;
     }
 
     .nav-links {
@@ -115,7 +112,14 @@
       gap: 32px;
       font-size: 0.92rem;
       font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+      transition: color 0.3s ease;
+    }
+
+    header.scrolled .nav-links {
       color: var(--text-dark);
+      text-shadow: none;
     }
 
     .nav-links a {
@@ -125,6 +129,11 @@
 
     .nav-links a.active,
     .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    header.scrolled .nav-links a.active,
+    header.scrolled .nav-links a:hover {
       color: var(--coral);
     }
 
@@ -132,13 +141,17 @@
       content: "";
       position: absolute;
       left: 0;
-      bottom: -4px;
+      bottom: -5px;
       width: 100%;
       height: 2px;
-      background-color: var(--coral);
+      background-color: #ffffff;
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, background-color 0.3s ease;
+    }
+
+    header.scrolled .nav-links a::after {
+      background-color: var(--coral);
     }
 
     .nav-links a:hover::after,
@@ -149,12 +162,18 @@
     .menu-toggle {
       display: none;
       background: none;
-      border: 1px solid var(--border-light);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       border-radius: 8px;
       padding: 8px 12px;
       font-size: 1.2rem;
       cursor: pointer;
+      color: #ffffff;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    header.scrolled .menu-toggle {
       color: var(--text-dark);
+      border-color: var(--border-light);
     }
 
     /* Buttons */
@@ -201,52 +220,49 @@
     /* Hero Section */
     .hero-wrapper {
       position: relative;
-      padding-bottom: 90px;
+      padding-bottom: 70px;
     }
 
-    .hero-grid {
+    .hero-banner {
       position: relative;
-      display: grid;
-      grid-template-columns: 44% 56%;
-      min-height: 540px;
-    }
-
-    .hero-left {
-      position: relative;
-      background-color: var(--surface-grey);
-      border-bottom-right-radius: 70px;
-      padding: 72px 48px 120px max(24px, calc((100vw - 1140px) / 2 + 24px));
+      width: 100%;
+      min-height: 86vh;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      z-index: 2;
+      text-align: center;
       overflow: hidden;
+      background-color: #0b1730;
+      padding: 130px 24px 160px;
     }
 
-    @keyframes floatSlow {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-10px);
-      }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
     }
 
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 26, 68, 0.58) 0%,
+        rgba(10, 22, 48, 0.42) 48%,
+        rgba(10, 22, 48, 0.65) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
     }
 
     @keyframes heroTextIn {
       from {
         opacity: 0;
-        transform: translateY(26px);
+        transform: translateY(24px);
         filter: blur(6px);
       }
       to {
@@ -256,175 +272,41 @@
       }
     }
 
-    /* Geometric circles on hero-left */
-    .hero-circle-coral {
-      position: absolute;
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ff8b91, var(--coral));
-      left: 60px;
-      top: 44%;
-      opacity: 0.85;
-      pointer-events: none;
-      animation: floatSlow 6s ease-in-out infinite;
-    }
-
-    .hero-circle-dark {
-      position: absolute;
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      background-color: #4b5563;
-      left: -80px;
-      bottom: 40px;
-      opacity: 0.9;
-      pointer-events: none;
-      animation: floatSlow 8s ease-in-out infinite reverse;
-    }
-
     .hero-content {
       position: relative;
       z-index: 2;
-    }
-
-    .hero-content h1.hero-eyebrow {
-      font-size: clamp(0.82rem, 1.15vw, 0.96rem);
-      font-weight: 700;
-      line-height: 1.5;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--coral);
-      margin-bottom: 16px;
-      animation: heroTextIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+      max-width: 920px;
+      margin: 0 auto;
     }
 
     .hero-content h1 {
-      font-size: clamp(1.9rem, 3.1vw, 2.75rem);
+      font-size: clamp(2.1rem, 4.8vw, 3.85rem);
       font-weight: 800;
-      line-height: 1.15;
-      color: #111827;
-      margin-bottom: 18px;
-      letter-spacing: -0.02em;
-      animation: heroTextIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
-    }
-
-    .hero-heading-ring {
-      display: inline-block;
-      position: relative;
-    }
-
-    .hero-content p {
-      font-size: 0.94rem;
-      color: var(--text-body);
-      line-height: 1.7;
-      max-width: 440px;
-      margin-bottom: 18px;
-      animation: heroTextIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
-    }
-
-    .hero-tagline {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-dark);
-      letter-spacing: -0.01em;
-      border-left: 3px solid var(--coral);
-      padding-left: 12px;
-      margin-bottom: 26px;
-      animation: heroTextIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.54s both;
-    }
-
-    .hero-content .btn-coral {
-      animation: heroTextIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.66s both;
-    }
-
-    .hero-right {
-      position: relative;
-      margin-left: -40px;
-      z-index: 1;
-    }
-
-    .hero-image-frame {
-      width: 100%;
-      height: 100%;
-      min-height: 540px;
-      border-top-left-radius: 90px;
-      overflow: hidden;
-      position: relative;
-      background-color: #1e293b;
-    }
-
-    .hero-slide-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transform: scale(1.06);
-      transition: opacity 1s ease-in-out, transform 5.5s ease-out;
-    }
-
-    .hero-slide-img.active {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .hero-carousel-controls {
-      position: absolute;
-      right: 24px;
-      bottom: 125px;
-      z-index: 4;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(6px);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    .hero-carousel-btn {
-      background: none;
-      border: none;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
       color: #ffffff;
-      font-size: 0.95rem;
-      cursor: pointer;
-      padding: 2px 6px;
-      opacity: 0.85;
-      transition: opacity 0.2s ease, transform 0.15s ease;
+      margin-bottom: 22px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      animation: heroTextIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
     }
 
-    .hero-carousel-btn:hover {
-      opacity: 1;
-      transform: scale(1.15);
-    }
-
-    .hero-carousel-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .hero-carousel-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.45);
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .hero-carousel-dot.active {
-      background: var(--coral);
-      transform: scale(1.25);
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.55vw, 1.24rem);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.6;
+      max-width: 720px;
+      margin: 0 auto;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+      animation: heroTextIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
     }
 
     /* Floating Appointment Card */
     .appointment-card-wrap {
       position: relative;
       z-index: 5;
-      margin-top: -105px;
+      margin-top: -90px;
     }
 
     .appointment-card {
@@ -1295,26 +1177,13 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-left {
-        padding: 56px 24px 64px;
-        border-bottom-right-radius: 40px;
-      }
-
-      .hero-right {
-        margin-left: 0;
-      }
-
-      .hero-image-frame {
-        min-height: 340px;
-        border-top-left-radius: 40px;
+      .hero-banner {
+        min-height: 76vh;
+        padding: 120px 24px 120px;
       }
 
       .appointment-card-wrap {
-        margin-top: -50px;
+        margin-top: -60px;
       }
 
       .appointment-form {
@@ -1344,10 +1213,6 @@
         padding: 0 18px;
       }
 
-      .header-mint-accent {
-        display: none;
-      }
-
       .nav {
         height: 68px;
       }
@@ -1367,11 +1232,22 @@
         left: 0;
         right: 0;
         background-color: #ffffff;
+        color: var(--text-dark);
+        text-shadow: none;
         flex-direction: column;
         padding: 20px 24px;
         gap: 16px;
         border-bottom: 2px solid var(--coral);
         box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      .nav-links a.active,
+      .nav-links a:hover {
+        color: var(--coral);
+      }
+
+      .nav-links a::after {
+        background-color: var(--coral);
       }
 
       .nav-links.open {
@@ -1382,42 +1258,13 @@
         padding-bottom: 56px;
       }
 
-      .hero-left {
-        padding: 40px 20px 44px;
-        border-bottom-right-radius: 32px;
-      }
-
-      .hero-circle-coral {
-        width: 72px;
-        height: 72px;
-        left: auto;
-        right: -20px;
-        top: 24px;
-        opacity: 0.45;
-      }
-
-      .hero-circle-dark {
-        width: 100px;
-        height: 100px;
-        left: -55px;
-        bottom: -35px;
-        opacity: 0.55;
-      }
-
-      .hero-image-frame {
-        min-height: 230px;
-        height: 230px;
-        border-top-left-radius: 32px;
-      }
-
-      .hero-carousel-controls {
-        right: 12px;
-        bottom: 42px;
-        padding: 4px 10px;
+      .hero-banner {
+        min-height: 72vh;
+        padding: 110px 18px 96px;
       }
 
       .appointment-card-wrap {
-        margin-top: -32px;
+        margin-top: -44px;
       }
 
       .appointment-card {
@@ -1588,16 +1435,8 @@
       .sector-card,
       .btn-coral,
       .btn-coral::before,
-      .hero-image-frame img,
-      .testimonial-image img,
-      .why-list li,
-      .hero-circle-coral,
-      .hero-circle-dark,
-      .hero-eyebrow,
       .hero-content h1,
-      .hero-content p,
-      .hero-tagline,
-      .hero-content .btn-coral,
+      .hero-subtitle,
       .back-to-top {
         transition: none;
         animation: none;
@@ -1615,7 +1454,6 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <header id="siteHeader">
-    <div class="header-mint-accent" aria-hidden="true"></div>
     <div class="container nav">
       <a href="#home" class="logo">
         <img src="logo.png" alt="MSS - Mozambique Support Services" />
@@ -1633,32 +1471,16 @@
   <main>
     <!-- Hero + Appointment -->
     <section id="home" class="hero-wrapper">
-      <div class="hero-grid">
-        <div class="hero-left">
-          <div class="hero-circle-coral" aria-hidden="true"></div>
-          <div class="hero-circle-dark" aria-hidden="true"></div>
-          <div class="hero-content">
-            <h1 class="hero-eyebrow">FREIGHT FORWARDING &middot; CUSTOMS &middot; PROJECTS &middot; WAREHOUSING</h1>
-            <p>
-              Linking Mozambique to the world. Ocean, air, road and rail freight, with in-house customs brokerage and
-              logistics sector, we operate as a freight forwarder; whatever your requirements may be, we are equipped
-              to provide integrated services and door-to-door transport solutions for import, export, and cross-trade
-              shipments.
-            </p>
-            <p>
-              Located in Southern Africa, Mozambique serves as an important logistical gateway for regional and
-              international trade. With its modern port infrastructure and an efficient logistics network, the country
-              plays a key role in managing the physical flow of cargo and optimizing supply chains.
-            </p>
-            <div class="hero-tagline">Your cargo, our solution</div>
-            <a href="#services" class="btn-coral">Read More</a>
-          </div>
-        </div>
-
-        <div class="hero-right">
-          <div class="hero-image-frame" id="heroCarousel">
-            <img class="hero-slide-img active" src="banner-containers.jpg" alt="MSS Shipping Containers" />
-          </div>
+      <div class="hero-banner">
+        <video class="hero-video" autoplay muted loop playsinline poster="banner-containers.jpg">
+          <source src="spotbanner.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+          <h1>Linking Mozambique<br />to the World</h1>
+          <p class="hero-subtitle">
+            Freight Forwarding &middot; Customs &middot; Projects &middot; Warehousing &mdash; Your cargo, our solution
+          </p>
         </div>
       </div>
 
@@ -2104,56 +1926,6 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
       onScroll();
-    })();
-
-    // Hero banner carousel
-    (function () {
-      const container = document.getElementById("heroCarousel");
-      const slides = container.querySelectorAll(".hero-slide-img");
-      const dots = container.querySelectorAll(".hero-carousel-dot");
-      const prevBtn = document.getElementById("heroPrev");
-      const nextBtn = document.getElementById("heroNext");
-      let current = 0;
-      let timer;
-
-      function goTo(index) {
-        slides[current].classList.remove("active");
-        dots[current].classList.remove("active");
-        current = (index + slides.length) % slides.length;
-        slides[current].classList.add("active");
-        dots[current].classList.add("active");
-      }
-
-      function startAuto() {
-        clearInterval(timer);
-        timer = setInterval(function () {
-          goTo(current + 1);
-        }, 4500);
-      }
-
-      prevBtn.addEventListener("click", function () {
-        goTo(current - 1);
-        startAuto();
-      });
-
-      nextBtn.addEventListener("click", function () {
-        goTo(current + 1);
-        startAuto();
-      });
-
-      dots.forEach(function (dot, idx) {
-        dot.addEventListener("click", function () {
-          goTo(idx);
-          startAuto();
-        });
-      });
-
-      container.addEventListener("mouseenter", function () {
-        clearInterval(timer);
-      });
-
-      container.addEventListener("mouseleave", startAuto);
-      startAuto();
     })();
   </script>
 
