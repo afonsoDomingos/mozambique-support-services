@@ -233,7 +233,7 @@
       text-align: center;
       overflow: hidden;
       background-color: #0b1730;
-      padding: 130px 24px 160px;
+      padding: 120px 24px 100px;
     }
 
     .hero-video {
@@ -259,6 +259,15 @@
       pointer-events: none;
     }
 
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
     @keyframes heroTextIn {
       from {
         opacity: 0;
@@ -272,14 +281,14 @@
       }
     }
 
-    .hero-content {
+    .hero-banner .hero-content {
       position: relative;
       z-index: 2;
       max-width: 920px;
       margin: 0 auto;
     }
 
-    .hero-content h1 {
+    .hero-banner .hero-content h1 {
       font-size: clamp(2.1rem, 4.8vw, 3.85rem);
       font-weight: 800;
       line-height: 1.12;
@@ -302,11 +311,114 @@
       animation: heroTextIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
     }
 
+    /* Two-column Intro Section after Banner */
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 44% 56%;
+      min-height: 540px;
+    }
+
+    .hero-left {
+      position: relative;
+      background-color: var(--surface-grey);
+      border-bottom-right-radius: 70px;
+      padding: 72px 48px 120px max(24px, calc((100vw - 1140px) / 2 + 24px));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .hero-circle-coral {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff8b91, var(--coral));
+      left: 60px;
+      top: 44%;
+      opacity: 0.85;
+      pointer-events: none;
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .hero-circle-dark {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background-color: #4b5563;
+      left: -80px;
+      bottom: 40px;
+      opacity: 0.9;
+      pointer-events: none;
+      animation: floatSlow 8s ease-in-out infinite reverse;
+    }
+
+    .hero-left .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-left .hero-content h2.hero-eyebrow {
+      font-size: clamp(0.82rem, 1.15vw, 0.96rem);
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 16px;
+    }
+
+    .hero-left .hero-content p {
+      font-size: 0.94rem;
+      color: var(--text-body);
+      line-height: 1.7;
+      max-width: 440px;
+      margin-bottom: 18px;
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.01em;
+      border-left: 3px solid var(--coral);
+      padding-left: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-right {
+      position: relative;
+      margin-left: -40px;
+      z-index: 1;
+    }
+
+    .hero-image-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 540px;
+      border-top-left-radius: 90px;
+      overflow: hidden;
+      position: relative;
+      background-color: #1e293b;
+    }
+
+    .hero-slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     /* Floating Appointment Card */
     .appointment-card-wrap {
       position: relative;
       z-index: 5;
-      margin-top: -90px;
+      margin-top: -105px;
     }
 
     .appointment-card {
@@ -1129,11 +1241,29 @@
 
       .hero-banner {
         min-height: 76vh;
-        padding: 120px 24px 120px;
+        padding: 120px 24px 90px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-left {
+        padding: 56px 24px 64px;
+        border-bottom-right-radius: 40px;
+      }
+
+      .hero-right {
+        margin-left: 0;
+      }
+
+      .hero-image-frame {
+        min-height: 340px;
+        border-top-left-radius: 40px;
       }
 
       .appointment-card-wrap {
-        margin-top: -60px;
+        margin-top: -50px;
       }
 
       .appointment-form {
@@ -1210,11 +1340,39 @@
 
       .hero-banner {
         min-height: 72vh;
-        padding: 110px 18px 96px;
+        padding: 110px 18px 80px;
+      }
+
+      .hero-left {
+        padding: 40px 20px 44px;
+        border-bottom-right-radius: 32px;
+      }
+
+      .hero-circle-coral {
+        width: 72px;
+        height: 72px;
+        left: auto;
+        right: -20px;
+        top: 24px;
+        opacity: 0.45;
+      }
+
+      .hero-circle-dark {
+        width: 100px;
+        height: 100px;
+        left: -55px;
+        bottom: -35px;
+        opacity: 0.55;
+      }
+
+      .hero-image-frame {
+        min-height: 230px;
+        height: 230px;
+        border-top-left-radius: 32px;
       }
 
       .appointment-card-wrap {
-        margin-top: -44px;
+        margin-top: -32px;
       }
 
       .appointment-card {
@@ -1434,6 +1592,35 @@
         </div>
       </div>
 
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-circle-coral" aria-hidden="true"></div>
+          <div class="hero-circle-dark" aria-hidden="true"></div>
+          <div class="hero-content">
+            <h2 class="hero-eyebrow">FREIGHT FORWARDING &middot; CUSTOMS &middot; PROJECTS &middot; WAREHOUSING</h2>
+            <p>
+              Linking Mozambique to the world. Ocean, air, road and rail freight, with in-house customs brokerage and
+              logistics sector, we operate as a freight forwarder; whatever your requirements may be, we are equipped
+              to provide integrated services and door-to-door transport solutions for import, export, and cross-trade
+              shipments.
+            </p>
+            <p>
+              Located in Southern Africa, Mozambique serves as an important logistical gateway for regional and
+              international trade. With its modern port infrastructure and an efficient logistics network, the country
+              plays a key role in managing the physical flow of cargo and optimizing supply chains.
+            </p>
+            <div class="hero-tagline">Your cargo, our solution</div>
+            <a href="#services" class="btn-coral">Read More</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-image-frame">
+            <img class="hero-slide-img" src="svc-freight-forwarding.jpg" alt="MSS Shipping Containers" />
+          </div>
+        </div>
+      </div>
+
       <div class="container appointment-card-wrap" id="book-appointment">
         <div class="appointment-card reveal">
           <div class="appointment-decor-dots" aria-hidden="true"></div>
@@ -1469,7 +1656,7 @@
         <div class="services-grid">
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="banner-containers.jpg" alt="Ship and Cargo Agency, 3PL Logistics & Freight Forwarding" />
+              <img src="svc-freight-forwarding.jpg" alt="Ship and Cargo Agency, 3PL Logistics & Freight Forwarding" />
             </div>
             <div class="service-card-body">
               <h3>Ship and Cargo Agency, 3PL Logistics &amp; Freight Forwarding</h3>
@@ -1483,7 +1670,7 @@
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="banner-plane.jpg" alt="Air Cargo Agency" />
+              <img src="svc-air-cargo.jpg" alt="Air Cargo Agency" />
             </div>
             <div class="service-card-body">
               <h3>Air Cargo Agency</h3>
@@ -1497,7 +1684,7 @@
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="banner-ship.jpg" alt="Freight and Chartering of Goods" />
+              <img src="svc-chartering.jpg" alt="Freight and Chartering of Goods" />
             </div>
             <div class="service-card-body">
               <h3>Freight and Chartering of Goods</h3>
@@ -1511,7 +1698,7 @@
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="service-trucks.jpg" alt="Cargo Survey, Inspection, and Supervision" />
+              <img src="svc-survey.jpg" alt="Cargo Survey, Inspection, and Supervision" />
             </div>
             <div class="service-card-body">
               <h3>Cargo Survey, Inspection, and Supervision</h3>
@@ -1524,7 +1711,7 @@
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="banner-ship.jpg" alt="Rental and Sale of Tugboats and Vessels" />
+              <img src="svc-tugboats.jpg" alt="Rental and Sale of Tugboats and Vessels" />
             </div>
             <div class="service-card-body">
               <h3>Rental and Sale of Tugboats and Vessels</h3>
@@ -1537,7 +1724,7 @@
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="banner-containers.jpg" alt="Coastal Shipping and International Maritime Transport Services" />
+              <img src="svc-chartering.jpg" alt="Coastal Shipping and International Maritime Transport Services" />
             </div>
             <div class="service-card-body">
               <h3>Coastal Shipping and International Maritime Transport Services</h3>
@@ -1564,7 +1751,7 @@
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="service-trucks.jpg" alt="Consolidation and Deconsolidation of Maritime Cargo" />
+              <img src="svc-consolidation.jpg" alt="Consolidation and Deconsolidation of Maritime Cargo" />
             </div>
             <div class="service-card-body">
               <h3>Consolidation and Deconsolidation of Maritime Cargo</h3>
@@ -1696,7 +1883,7 @@
           </div>
         </div>
         <div class="testimonial-image">
-          <img src="banner-containers.jpg" alt="MSS Logistics and Container Operations" />
+          <img src="svc-freight-forwarding.jpg" alt="MSS Logistics and Container Operations" />
         </div>
       </div>
     </section>
