@@ -288,13 +288,14 @@
       z-index: 2;
     }
 
-    .hero-eyebrow {
-      font-size: 0.72rem;
+    .hero-content h1.hero-eyebrow {
+      font-size: clamp(0.82rem, 1.15vw, 0.96rem);
       font-weight: 700;
-      letter-spacing: 0.14em;
+      line-height: 1.5;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--coral);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       animation: heroTextIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
     }
 
@@ -1522,12 +1523,12 @@
           <div class="hero-circle-coral" aria-hidden="true"></div>
           <div class="hero-circle-dark" aria-hidden="true"></div>
           <div class="hero-content">
-            <div class="hero-eyebrow">FREIGHT FORWARDING &middot; CUSTOMS &middot; PROJECTS &middot; WAREHOUSING</div>
-            <h1>Linking Mozambique to the world.</h1>
+            <h1 class="hero-eyebrow">FREIGHT FORWARDING &middot; CUSTOMS &middot; PROJECTS &middot; WAREHOUSING</h1>
             <p>
-              Ocean, air, road and rail freight, with in-house customs brokerage and logistics sector, we operate as a
-              freight forwarder; whatever your requirements may be, we are equipped to provide integrated services and
-              door-to-door transport solutions for import, export, and cross-trade shipments.
+              Linking Mozambique to the world. Ocean, air, road and rail freight, with in-house customs brokerage and
+              logistics sector, we operate as a freight forwarder; whatever your requirements may be, we are equipped
+              to provide integrated services and door-to-door transport solutions for import, export, and cross-trade
+              shipments.
             </p>
             <div class="hero-tagline">Your cargo, our solution</div>
             <a href="#services" class="btn-coral">Read More</a>
@@ -1537,15 +1538,11 @@
         <div class="hero-right">
           <div class="hero-image-frame" id="heroCarousel">
             <img class="hero-slide-img active" src="banner-containers.jpg" alt="MSS Shipping Containers" />
-            <img class="hero-slide-img" src="banner-plane.jpg" alt="MSS Air Cargo Airplane" />
-            <img class="hero-slide-img" src="service-trucks.jpg" alt="MSS Logistics Trucks Fleet" />
             <img class="hero-slide-img" src="banner-ship.jpg" alt="MSS Cargo Ship" />
             <div class="hero-carousel-controls" aria-label="Banner controls">
               <button class="hero-carousel-btn" type="button" id="heroPrev" aria-label="Previous banner">&#10094;</button>
               <div class="hero-carousel-dots" id="heroDots">
                 <button class="hero-carousel-dot active" type="button" aria-label="MSS Containers"></button>
-                <button class="hero-carousel-dot" type="button" aria-label="MSS Air Cargo"></button>
-                <button class="hero-carousel-dot" type="button" aria-label="Logistics Trucks"></button>
                 <button class="hero-carousel-dot" type="button" aria-label="MSS Cargo Ship"></button>
               </div>
               <button class="hero-carousel-btn" type="button" id="heroNext" aria-label="Next banner">&#10095;</button>
