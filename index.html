@@ -469,49 +469,21 @@
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 38px 28px;
     }
 
     .service-card {
       position: relative;
-      background-color: #ffffff;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
-      border: 1px solid #f3f4f6;
-      overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.28s ease, box-shadow 0.28s ease;
-    }
-
-    .service-card::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 3px;
-      background: linear-gradient(90deg, var(--coral), var(--navy));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
-    }
-
-    .service-card:hover::after {
-      transform: scaleX(1);
     }
 
     .service-img-wrap {
       position: relative;
-      height: 175px;
+      height: 210px;
       overflow: hidden;
-      border-top-left-radius: 36px;
+      border-radius: 4px;
       background-color: #e5e7eb;
     }
 
@@ -523,51 +495,29 @@
     }
 
     .service-card:hover .service-img-wrap img {
-      transform: scale(1.06);
+      transform: scale(1.04);
     }
 
     .service-card-body {
-      position: relative;
-      padding: 20px 18px 22px;
-      flex: 1;
+      padding: 16px 0 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .service-card-body::before {
-      content: "";
-      position: absolute;
-      top: -18px;
-      right: 12px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background-color: var(--surface-mint);
-      z-index: 0;
     }
 
     .service-card-body h3 {
-      position: relative;
-      z-index: 1;
-      font-size: 0.78rem;
+      font-size: 0.92rem;
       font-weight: 800;
-      line-height: 1.45;
+      line-height: 1.4;
       color: var(--text-dark);
       text-transform: uppercase;
-      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
     }
 
-    .service-arrow {
-      font-size: 1rem;
-      color: var(--coral);
-      font-weight: 700;
-      transition: transform 0.2s ease;
-      display: inline-block;
-    }
-
-    .service-card:hover .service-arrow {
-      transform: translateX(5px);
+    .service-card-body p {
+      font-size: 0.87rem;
+      line-height: 1.7;
+      color: var(--text-body);
     }
 
     /* Key Sectors Section */
@@ -1472,7 +1422,7 @@
     <!-- Hero + Appointment -->
     <section id="home" class="hero-wrapper">
       <div class="hero-banner">
-        <video class="hero-video" autoplay muted loop playsinline poster="banner-containers.jpg">
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto">
           <source src="spotbanner.mp4" type="video/mp4" />
         </video>
         <div class="hero-overlay" aria-hidden="true"></div>
@@ -1519,51 +1469,69 @@
         <div class="services-grid">
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="banner-containers.jpg" alt="Ship and Cargo Agency 3PL Logistics Freight Forwarding" />
+              <img src="banner-containers.jpg" alt="Ship and Cargo Agency, 3PL Logistics & Freight Forwarding" />
             </div>
             <div class="service-card-body">
-              <h3>Ship and Cargo Agency 3PL Logistics Freight Forwarding</h3>
-              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+              <h3>Ship and Cargo Agency, 3PL Logistics &amp; Freight Forwarding</h3>
+              <p>
+                MSS delivers integrated ship and cargo agency, 3PL logistics, and international freight forwarding across
+                Mozambique's key ports and trade corridors, coordinating carrier bookings, customs clearance, and
+                door-to-door transport.
+              </p>
             </div>
           </article>
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" onerror="this.src='banner-containers.jpg'" alt="Air Cargo Agency" />
+              <img src="banner-plane.jpg" alt="Air Cargo Agency" />
             </div>
             <div class="service-card-body">
               <h3>Air Cargo Agency</h3>
-              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+              <p>
+                Our air freight team provides fast, reliable, and compliant air cargo solutions for time-critical and
+                high-value shipments, ensuring full visibility, careful handling, and strict adherence to international
+                aviation standards.
+              </p>
             </div>
           </article>
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="banner-containers.jpg" alt="Freight and Chartering of Goods" />
+              <img src="banner-ship.jpg" alt="Freight and Chartering of Goods" />
             </div>
             <div class="service-card-body">
               <h3>Freight and Chartering of Goods</h3>
-              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+              <p>
+                We arrange tailored vessel and cargo chartering for bulk, breakbulk, and oversized project shipments.
+                Backed by strong relationships with shipping lines and owners, MSS secures competitive rates and
+                dependable capacity for every voyage.
+              </p>
             </div>
           </article>
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" onerror="this.src='banner-containers.jpg'" alt="Cargo Survey, Inspection, and Supervision" />
+              <img src="service-trucks.jpg" alt="Cargo Survey, Inspection, and Supervision" />
             </div>
             <div class="service-card-body">
-              <h3>Cargo Survey, Inspection, and Supervision,</h3>
-              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+              <h3>Cargo Survey, Inspection, and Supervision</h3>
+              <p>
+                MSS conducts thorough cargo surveys, pre-shipment inspections, and loading or discharge supervision to
+                protect your interests at every stage, verifying quantity, condition, and compliance to minimize risk.
+              </p>
             </div>
           </article>
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="team-workers.jpg" alt="Rental and Sale of Tugboats and Vessels" />
+              <img src="banner-ship.jpg" alt="Rental and Sale of Tugboats and Vessels" />
             </div>
             <div class="service-card-body">
               <h3>Rental and Sale of Tugboats and Vessels</h3>
-              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+              <p>
+                We offer flexible rental and sale options for tugboats, workboats, and support vessels suited to port
+                operations, towage, and offshore projects, all maintained to high safety and operational standards.
+              </p>
             </div>
           </article>
 
@@ -1573,27 +1541,37 @@
             </div>
             <div class="service-card-body">
               <h3>Coastal Shipping and International Maritime Transport Services</h3>
-              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+              <p>
+                Connecting Mozambican ports with regional and global trade routes, MSS manages both coastal feeder
+                shipping and international ocean freight for FCL, LCL, and specialized maritime cargo with reliable
+                transit times.
+              </p>
             </div>
           </article>
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=80" onerror="this.src='banner-containers.jpg'" alt="Local Traffic Maritime Transport Services" />
+              <img src="team-workers.jpg" alt="Local Traffic Maritime Transport Services" />
             </div>
             <div class="service-card-body">
               <h3>Local Traffic Maritime Transport Services</h3>
-              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+              <p>
+                Our local maritime transport services support efficient cargo movement between domestic ports, terminals,
+                and coastal facilities across Mozambique, with coordinated scheduling and seamless inland transport links.
+              </p>
             </div>
           </article>
 
           <article class="service-card reveal">
             <div class="service-img-wrap">
-              <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=80" onerror="this.src='banner-containers.jpg'" alt="Consolidation and Deconsolidation of Maritime Cargo" />
+              <img src="service-trucks.jpg" alt="Consolidation and Deconsolidation of Maritime Cargo" />
             </div>
             <div class="service-card-body">
               <h3>Consolidation and Deconsolidation of Maritime Cargo</h3>
-              <span class="service-arrow" aria-hidden="true">&rarr;</span>
+              <p>
+                MSS offers cost-effective LCL consolidation and deconsolidation for importers and exporters moving smaller
+                volumes, optimizing container space, reducing freight costs, and speeding up customs release.
+              </p>
             </div>
           </article>
         </div>
@@ -1926,6 +1904,25 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
       onScroll();
+    })();
+
+    // Ensure hero background video autoplays
+    (function () {
+      const video = document.getElementById("heroVideo");
+      if (!video) return;
+      video.muted = true;
+      const tryPlay = function () {
+        const p = video.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {});
+        }
+      };
+      if (video.readyState >= 2) {
+        tryPlay();
+      } else {
+        video.addEventListener("canplay", tryPlay, { once: true });
+      }
+      tryPlay();
     })();
   </script>
 
